@@ -8,6 +8,7 @@
 <title>WEBSPIDER | Digital Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#050811;--surface:#0a1220;--blue:#087fff;--cyan:#22c7ff;--white:#f4f8ff;--muted:#8d9db3;--border:rgba(34,180,255,.2)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -86,16 +87,17 @@ section{padding:80px 0}
 .field input:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,175,255,.08)}
 .field textarea{min-height:110px;resize:vertical}
 .field small{font-size:10px;color:var(--muted);line-height:1.6}
-.custom-select{position:relative;width:100%}
+.custom-select{position:relative;width:100%;z-index:1;isolation:isolate}
+.custom-select.active{z-index:10000}
 .select-trigger{width:100%;min-height:51px;padding:14px;display:flex;justify-content:space-between;align-items:center;background:#050b16;border:1px solid #233c59;border-radius:8px;color:white;font-size:13px;text-align:left;cursor:pointer;transition:.25s}
 .select-trigger:hover,.custom-select.active .select-trigger{border-color:#16baff;box-shadow:0 0 14px rgba(0,150,255,.13)}
 .select-trigger .placeholder{color:#8295ac}
 .select-trigger .arrow{color:#25c7ff;transition:.25s;font-size:16px}
 .custom-select.active .arrow{transform:rotate(180deg)}
-.select-options{display:none;position:absolute;z-index:200;top:calc(100% + 9px);left:0;width:100%;padding:7px;background:#091321;border:1px solid #147fc5;border-radius:11px;box-shadow:0 15px 40px rgba(0,0,0,.75),0 0 20px rgba(0,130,255,.12);max-height:245px;overflow-y:auto}
+.select-options{display:none;position:absolute;z-index:10001;pointer-events:auto;touch-action:pan-y;top:calc(100% + 9px);left:0;width:100%;padding:7px;background:#091321;border:1px solid #147fc5;border-radius:11px;box-shadow:0 15px 40px rgba(0,0,0,.75),0 0 20px rgba(0,130,255,.12);max-height:245px;overflow-y:auto}
 .custom-select.active .select-options{display:block;animation:selectOpen .18s ease}
 @keyframes selectOpen{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
-.select-option{width:100%;padding:13px;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:7px;background:transparent;color:#dceaff;font-size:13px;text-align:left;cursor:pointer;transition:.2s}
+.select-option{position:relative;z-index:10002;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(40,190,255,.18);width:100%;padding:13px;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:7px;background:transparent;color:#dceaff;font-size:13px;text-align:left;cursor:pointer;transition:.2s}
 .select-option:hover,.select-option.selected{background:#102b46;color:#35c8ff}
 .select-option.selected::after{content:"✓";color:#35c8ff;font-weight:900}
 .select-option+.select-option{margin-top:3px}
@@ -113,301 +115,295 @@ footer p{color:var(--muted);font-size:11px;margin-top:10px}
 .footer-links a{font-size:11px;color:var(--muted)}
 .footer-links a:hover{color:var(--cyan)}
 @media(max-width:850px){
-  .navlinks{gap:10px}
-  .navlinks a{font-size:10px}
-  .hero-inner{grid-template-columns:1fr .7fr}
-  .cards,.portfolio-grid{grid-template-columns:repeat(2,1fr)}
+.navlinks{gap:10px}.navlinks a{font-size:10px}
+.hero-inner{grid-template-columns:1fr .7fr}
+.cards,.portfolio-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:680px){
-  .nav{min-height:68px}
-  .menu{display:block}
-  .navlinks{display:none;position:absolute;top:68px;left:0;width:100%;padding:22px 5%;background:#070e1b;border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:20px}
-  .navlinks.open{display:flex}
-  .navlinks a{font-size:13px}
-  .hero-inner{grid-template-columns:1fr;text-align:center;padding:55px 0}
-  .hero-art{grid-row:1}
-  .spider-hero{width:205px}
-  .hero h1{font-size:54px}
-  .hero p{margin:18px auto 25px}
-  .hero-buttons{justify-content:center}
-  section{padding:65px 0}
-  .steps{grid-template-columns:repeat(2,1fr)}
+.nav{min-height:68px}.menu{display:block}
+.navlinks{display:none;position:absolute;top:68px;left:0;width:100%;padding:22px 5%;background:#070e1b;border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:20px}
+.navlinks.open{display:flex}.navlinks a{font-size:13px}
+.hero-inner{grid-template-columns:1fr;text-align:center;padding:55px 0}
+.hero-art{grid-row:1}.spider-hero{width:205px}
+.hero h1{font-size:54px}.hero p{margin:18px auto 25px}
+.hero-buttons{justify-content:center}
+section{padding:65px 0}
+.steps{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:480px){
-  .logo{font-size:18px}
-  .spider-logo{width:42px;height:42px}
-  .cards,.portfolio-grid{grid-template-columns:1fr}
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .budget-wrap{padding:18px}
-  .hero-buttons{flex-direction:column}
-  .hero-buttons .btn{width:100%}
-  .footer-inner{flex-direction:column;align-items:flex-start}
+.logo{font-size:18px}.spider-logo{width:42px;height:42px}
+.cards,.portfolio-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+.budget-wrap{padding:18px}
+.hero-buttons{flex-direction:column}.hero-buttons .btn{width:100%}
+.footer-inner{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
+
 <body>
-
 <header>
-  <div class="container nav">
-    <a href="#inicio" class="logo">
-      <svg class="spider-logo" viewBox="0 0 100 100" aria-label="Aranha WEBSPIDER">
-        <path d="M39 34 L22 16 L28 42 L9 35 L25 56 L9 66 L33 68 L26 89 L45 73"/>
-        <path d="M61 34 L78 16 L72 42 L91 35 L75 56 L91 66 L67 68 L74 89 L55 73"/>
-        <path class="body" d="M50 25 C34 35 33 55 50 76 C67 55 66 35 50 25Z"/>
-        <circle class="eye" cx="44" cy="43" r="3"/>
-        <circle class="eye" cx="56" cy="43" r="3"/>
-      </svg>
-      <div class="logo-text">WEB<span>SPIDER</span><small>DIGITAL AGENCY</small></div>
-    </a>
+<div class="container nav">
+<a href="#inicio" class="logo">
+<svg class="spider-logo" viewBox="0 0 100 100" aria-label="Aranha WEBSPIDER">
+<path d="M39 34 L22 16 L28 42 L9 35 L25 56 L9 66 L33 68 L26 89 L45 73"/>
+<path d="M61 34 L78 16 L72 42 L91 35 L75 56 L91 66 L67 68 L74 89 L55 73"/>
+<path class="body" d="M50 25 C34 35 33 55 50 76 C67 55 66 35 50 25Z"/>
+<circle class="eye" cx="44" cy="43" r="3"/>
+<circle class="eye" cx="56" cy="43" r="3"/>
+</svg>
+<div class="logo-text">WEB<span>SPIDER</span><small>DIGITAL AGENCY</small></div>
+</a>
 
-    <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+<button class="menu" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
 
-    <nav class="navlinks" id="navlinks">
-      <a href="#inicio">Início</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#orcamento">Orçamentos</a>
-      <a href="acompanhar.html">Acompanhar projeto</a>
-      <a href="cliente.html">Área do cliente</a>
-      <a href="admin.html">ADM</a>
-    </nav>
-  </div>
+<nav class="navlinks" id="navlinks">
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#portfolio">Portfólio</a>
+<a href="#orcamento">Orçamentos</a>
+<a href="acompanhar.html">Acompanhar projeto</a>
+<a href="cliente.html">Área do cliente</a>
+<a href="admin.html">ADM</a>
+</nav>
+</div>
 </header>
 
 <main>
 <section class="hero" id="inicio">
-  <div class="container hero-inner">
-    <div>
-      <span class="tag">DIGITAL AGENCY • WEB DEVELOPMENT</span>
-      <h1>WEB<span class="gradient">SPIDER</span></h1>
-      <h2>Sua presença online em <span class="gradient">outro nível.</span></h2>
-      <p>Transformamos ideias em experiências digitais. Criamos sites modernos, personalizados e responsivos para destacar sua marca na internet.</p>
-      <div class="hero-buttons">
-        <a href="#orcamento" class="btn">Solicitar orçamento →</a>
-        <a href="#portfolio" class="btn btn-outline">Conhecer projetos</a>
-      </div>
-    </div>
+<div class="container hero-inner">
+<div>
+<span class="tag">DIGITAL AGENCY • WEB DEVELOPMENT</span>
+<h1>WEB<span class="gradient">SPIDER</span></h1>
+<h2>Sua presença online em <span class="gradient">outro nível.</span></h2>
+<p>Transformamos ideias em experiências digitais. Criamos sites modernos, personalizados e responsivos para destacar sua marca na internet.</p>
+<div class="hero-buttons">
+<a href="#orcamento" class="btn">Solicitar orçamento →</a>
+<a href="#portfolio" class="btn btn-outline">Conhecer projetos</a>
+</div>
+</div>
 
-    <div class="hero-art">
-      <svg class="spider-hero" viewBox="0 0 400 400" role="img" aria-label="Aranha tecnológica azul">
-        <path d="M164 133 L95 49 L111 145 L36 111 L99 196 L28 239 L119 246 L91 330 L169 272"/>
-        <path d="M236 133 L305 49 L289 145 L364 111 L301 196 L372 239 L281 246 L309 330 L231 272"/>
-        <path d="M166 150 L130 107 M153 186 L77 178 M151 224 L83 278"/>
-        <path d="M234 150 L270 107 M247 186 L323 178 M249 224 L317 278"/>
-        <path class="body" d="M200 75 C153 102 143 165 163 224 C177 261 190 287 200 310 C210 287 223 261 237 224 C257 165 247 102 200 75Z"/>
-        <path d="M164 127 L135 93 L147 142 M236 127 L265 93 L253 142"/>
-        <circle class="eye" cx="185" cy="163" r="9"/>
-        <circle class="eye" cx="215" cy="163" r="9"/>
-        <path d="M183 192 Q200 207 217 192"/>
-        <path d="M178 234 L200 253 L222 234"/>
-      </svg>
-    </div>
-  </div>
+<div class="hero-art">
+<svg class="spider-hero" viewBox="0 0 400 400" role="img" aria-label="Aranha tecnológica azul">
+<path d="M164 133 L95 49 L111 145 L36 111 L99 196 L28 239 L119 246 L91 330 L169 272"/>
+<path d="M236 133 L305 49 L289 145 L364 111 L301 196 L372 239 L281 246 L309 330 L231 272"/>
+<path d="M166 150 L130 107 M153 186 L77 178 M151 224 L83 278"/>
+<path d="M234 150 L270 107 M247 186 L323 178 M249 224 L317 278"/>
+<path class="body" d="M200 75 C153 102 143 165 163 224 C177 261 190 287 200 310 C210 287 223 261 237 224 C257 165 247 102 200 75Z"/>
+<path d="M164 127 L135 93 L147 142 M236 127 L265 93 L253 142"/>
+<circle class="eye" cx="185" cy="163" r="9"/>
+<circle class="eye" cx="215" cy="163" r="9"/>
+<path d="M183 192 Q200 207 217 192"/>
+<path d="M178 234 L200 253 L222 234"/>
+</svg>
+</div>
+</div>
 </section>
 
 <section id="servicos">
-  <div class="container">
-    <div class="section-head">
-      <h2>Nossos <span class="gradient">serviços</span></h2>
-      <p>Soluções digitais criadas para transformar sua presença online.</p>
-    </div>
+<div class="container">
+<div class="section-head">
+<h2>Nossos <span class="gradient">serviços</span></h2>
+<p>Soluções digitais criadas para transformar sua presença online.</p>
+</div>
 
-    <div class="cards">
-      <article class="card"><div class="card-icon">⌘</div><h3>Sites institucionais</h3><p>Apresente sua empresa, sua história e seus serviços com profissionalismo.</p></article>
-      <article class="card"><div class="card-icon">▣</div><h3>Lojas virtuais</h3><p>Mostre seus produtos em uma vitrine digital organizada e moderna.</p></article>
-      <article class="card"><div class="card-icon">↗</div><h3>Landing pages</h3><p>Páginas objetivas para apresentar projetos e receber contatos.</p></article>
-      <article class="card"><div class="card-icon">◇</div><h3>Sites personalizados</h3><p>Design e funcionalidades pensados para as necessidades do seu projeto.</p></article>
-      <article class="card"><div class="card-icon">▤</div><h3>Painéis administrativos</h3><p>Ferramentas para organizar informações, clientes e solicitações.</p></article>
-      <article class="card"><div class="card-icon">◎</div><h3>Design responsivo</h3><p>Experiência adaptada para celulares, tablets e computadores.</p></article>
-    </div>
-  </div>
+<div class="cards">
+<article class="card"><div class="card-icon">⌘</div><h3>Sites institucionais</h3><p>Apresente sua empresa, sua história e seus serviços com profissionalismo.</p></article>
+<article class="card"><div class="card-icon">▣</div><h3>Lojas virtuais</h3><p>Mostre seus produtos em uma vitrine digital organizada e moderna.</p></article>
+<article class="card"><div class="card-icon">↗</div><h3>Landing pages</h3><p>Páginas objetivas para apresentar projetos e receber contatos.</p></article>
+<article class="card"><div class="card-icon">◇</div><h3>Sites personalizados</h3><p>Design e funcionalidades pensados para as necessidades do seu projeto.</p></article>
+<article class="card"><div class="card-icon">▤</div><h3>Painéis administrativos</h3><p>Ferramentas para organizar informações, clientes e solicitações.</p></article>
+<article class="card"><div class="card-icon">◎</div><h3>Design responsivo</h3><p>Experiência adaptada para celulares, tablets e computadores.</p></article>
+</div>
+</div>
 </section>
 
 <section id="portfolio">
-  <div class="container">
-    <div class="section-head">
-      <h2>Nosso <span class="gradient">portfólio</span></h2>
-      <p>Exemplos de projetos que podemos desenvolver.</p>
-    </div>
+<div class="container">
+<div class="section-head">
+<h2>Nosso <span class="gradient">portfólio</span></h2>
+<p>Exemplos de projetos que podemos desenvolver.</p>
+</div>
 
-    <div class="portfolio-grid">
-      <article class="portfolio-card"><div class="portfolio-image">BUSINESS</div><div class="portfolio-info"><h3>Site empresarial</h3><p>Uma apresentação digital para empresas e profissionais.</p></div></article>
-      <article class="portfolio-card"><div class="portfolio-image">STORE</div><div class="portfolio-info"><h3>Loja virtual</h3><p>Uma vitrine digital para divulgar produtos e serviços.</p></div></article>
-      <article class="portfolio-card"><div class="portfolio-image">DIGITAL</div><div class="portfolio-info"><h3>Landing page</h3><p>Uma página para apresentar uma ideia ou negócio.</p></div></article>
-    </div>
-    <p class="example-label">Exemplos demonstrativos. Projetos reais serão adicionados posteriormente.</p>
-  </div>
+<div class="portfolio-grid">
+<article class="portfolio-card"><div class="portfolio-image">BUSINESS</div><div class="portfolio-info"><h3>Site empresarial</h3><p>Uma apresentação digital para empresas e profissionais.</p></div></article>
+<article class="portfolio-card"><div class="portfolio-image">STORE</div><div class="portfolio-info"><h3>Loja virtual</h3><p>Uma vitrine digital para divulgar produtos e serviços.</p></div></article>
+<article class="portfolio-card"><div class="portfolio-image">DIGITAL</div><div class="portfolio-info"><h3>Landing page</h3><p>Uma página para apresentar uma ideia ou negócio.</p></div></article>
+</div>
+<p class="example-label">Exemplos demonstrativos. Projetos reais serão adicionados posteriormente.</p>
+</div>
 </section>
 
 <section>
-  <div class="container">
-    <div class="section-head">
-      <h2>Como <span class="gradient">funciona?</span></h2>
-      <p>Um processo simples para transformar sua ideia em um projeto.</p>
-    </div>
+<div class="container">
+<div class="section-head">
+<h2>Como <span class="gradient">funciona?</span></h2>
+<p>Um processo simples para transformar sua ideia em um projeto.</p>
+</div>
 
-    <div class="steps">
-      <div class="step"><div class="step-number">01</div><h3>Conte sua ideia</h3><p>Explique o que deseja criar.</p></div>
-      <div class="step"><div class="step-number">02</div><h3>Receba a proposta</h3><p>Analisamos o pedido e enviamos o orçamento.</p></div>
-      <div class="step"><div class="step-number">03</div><h3>Desenvolvimento</h3><p>Após aprovação e entrada, iniciamos o projeto.</p></div>
-      <div class="step"><div class="step-number">04</div><h3>Entrega</h3><p>Você acompanha o andamento e recebe o site.</p></div>
-    </div>
-  </div>
+<div class="steps">
+<div class="step"><div class="step-number">01</div><h3>Conte sua ideia</h3><p>Explique o que deseja criar.</p></div>
+<div class="step"><div class="step-number">02</div><h3>Receba a proposta</h3><p>Analisamos o pedido e enviamos o orçamento.</p></div>
+<div class="step"><div class="step-number">03</div><h3>Desenvolvimento</h3><p>Após aprovação e entrada, iniciamos o projeto.</p></div>
+<div class="step"><div class="step-number">04</div><h3>Entrega</h3><p>Você acompanha o andamento e recebe o site.</p></div>
+</div>
+</div>
 </section>
 
 <section id="orcamento">
-  <div class="container">
-    <div class="section-head">
-      <h2>Solicite seu <span class="gradient">orçamento</span></h2>
-      <p>Preencha os dados e conte como imagina seu próximo projeto.</p>
-    </div>
+<div class="container">
+<div class="section-head">
+<h2>Solicite seu <span class="gradient">orçamento</span></h2>
+<p>Preencha os dados e conte como imagina seu próximo projeto.</p>
+</div>
 
-    <div class="budget-wrap">
-      <form id="budgetForm">
-        <div class="form-grid">
+<div class="budget-wrap">
+<form id="budgetForm">
+<div class="form-grid">
 
-          <div class="field">
-            <label for="nome">Nome *</label>
-            <input id="nome" name="nome" required maxlength="60" placeholder="Seu nome">
-          </div>
+<div class="field">
+<label for="nome">Nome *</label>
+<input id="nome" name="nome" required maxlength="60" placeholder="Seu nome">
+</div>
 
-          <div class="field">
-            <label for="sobrenome">Sobrenome *</label>
-            <input id="sobrenome" name="sobrenome" required maxlength="80" placeholder="Seu sobrenome">
-          </div>
+<div class="field">
+<label for="sobrenome">Sobrenome *</label>
+<input id="sobrenome" name="sobrenome" required maxlength="80" placeholder="Seu sobrenome">
+</div>
 
-          <div class="field">
-            <label for="telefone">Celular / WhatsApp *</label>
-            <input id="telefone" name="telefone" type="tel" required maxlength="20" placeholder="Seu telefone">
-          </div>
+<div class="field">
+<label for="telefone">Celular / WhatsApp *</label>
+<input id="telefone" name="telefone" type="tel" required maxlength="20" placeholder="Seu telefone">
+</div>
 
-          <div class="field">
-            <label for="email">E-mail *</label>
-            <input id="email" name="email" type="email" required maxlength="120" placeholder="seuemail@gmail.com">
-          </div>
+<div class="field">
+<label for="email">E-mail *</label>
+<input id="email" name="email" type="email" required maxlength="120" placeholder="seuemail@gmail.com">
+</div>
 
-          <div class="field full">
-            <label>Qual tipo de site deseja? *</label>
-            <div class="custom-select" data-name="tipo">
-              <button type="button" class="select-trigger" aria-expanded="false">
-                <span class="selected-text placeholder">Selecione o tipo de projeto</span>
-                <span class="arrow">⌄</span>
-              </button>
-              <div class="select-options">
-                <button type="button" class="select-option" data-value="Site empresarial">Site empresarial</button>
-                <button type="button" class="select-option" data-value="Loja virtual">Loja virtual</button>
-                <button type="button" class="select-option" data-value="Landing page">Landing page</button>
-                <button type="button" class="select-option" data-value="Portfólio">Portfólio</button>
-                <button type="button" class="select-option" data-value="Site pessoal">Site pessoal</button>
-                <button type="button" class="select-option" data-value="Sistema com painel administrativo">Sistema com painel administrativo</button>
-                <button type="button" class="select-option" data-value="Outro projeto">Outro projeto</button>
-              </div>
-              <input type="hidden" name="tipo">
-            </div>
-          </div>
+<div class="field full">
+<label>Qual tipo de site deseja? *</label>
+<div class="custom-select" data-name="tipo">
+<button type="button" class="select-trigger" aria-expanded="false">
+<span class="selected-text placeholder">Selecione o tipo de projeto</span>
+<span class="arrow">⌄</span>
+</button>
+<div class="select-options">
+<button type="button" class="select-option" data-value="Site empresarial">Site empresarial</button>
+<button type="button" class="select-option" data-value="Loja virtual">Loja virtual</button>
+<button type="button" class="select-option" data-value="Landing page">Landing page</button>
+<button type="button" class="select-option" data-value="Portfólio">Portfólio</button>
+<button type="button" class="select-option" data-value="Site pessoal">Site pessoal</button>
+<button type="button" class="select-option" data-value="Sistema com painel administrativo">Sistema com painel administrativo</button>
+<button type="button" class="select-option" data-value="Outro projeto">Outro projeto</button>
+</div>
+<input type="hidden" name="tipo">
+</div>
+</div>
 
-          <div class="field full">
-            <label for="ideia">Conte sua ideia *</label>
-            <textarea id="ideia" name="ideia" required maxlength="2000" placeholder="Descreva seu projeto, suas ideias e o que deseja incluir..."></textarea>
-          </div>
+<div class="field full">
+<label for="ideia">Conte sua ideia *</label>
+<textarea id="ideia" name="ideia" required maxlength="2000" placeholder="Descreva seu projeto, suas ideias e o que deseja incluir..."></textarea>
+</div>
 
-          <div class="field">
-            <label>Quanto pretende investir? *</label>
-            <div class="custom-select" data-name="investimento">
-              <button type="button" class="select-trigger" aria-expanded="false">
-                <span class="selected-text placeholder">Selecione o valor</span>
-                <span class="arrow">⌄</span>
-              </button>
-              <div class="select-options">
-                <button type="button" class                <button type="button" class="select-option" data-value="R$ 50">R$ 50</button>
-                <button type="button" class="select-option" data-value="R$ 100">R$ 100</button>
-                <button type="button" class="select-option" data-value="R$ 200">R$ 200</button>
-                <button type="button" class="select-option" data-value="R$ 300">R$ 300</button>
-                <button type="button" class="select-option" data-value="R$ 400">R$ 400</button>
-                <button type="button" class="select-option" data-value="R$ 500">R$ 500</button>
-              </div>
-              <input type="hidden" name="investimento">
-            </div>
-          </div>
+<div class="field">
+<label>Quanto pretende investir? *</label>
+<div class="custom-select" data-name="investimento">
+<button type="button" class="select-trigger" aria-expanded="false">
+<span class="selected-text placeholder">Selecione o valor</span>
+<span class="arrow">⌄</span>
+</button>
+<div class="select-options">
+<button type="button" class="select-option" data-value="R$ 50">R$ 50</button>
+<button type="button" class="select-option" data-value="R$ 100">R$ 100</button>
+<button type="button" class="select-option" data-value="R$ 200">R$ 200</button>
+<button type="button" class="select-option" data-value="R$ 300">R$ 300</button>
+<button type="button" class="select-option" data-value="R$ 400">R$ 400</button>
+<button type="button" class="select-option" data-value="R$ 500">R$ 500</button>
+</div>
+<input type="hidden" name="investimento">
+</div>
+</div>
 
-          <div class="field">
-            <label>Quando deseja receber? *</label>
-            <div class="custom-select" data-name="prazo">
-              <button type="button" class="select-trigger" aria-expanded="false">
-                <span class="selected-text placeholder">Selecione o prazo</span>
-                <span class="arrow">⌄</span>
-              </button>
-              <div class="select-options">
-                <button type="button" class="select-option" data-value="Sem pressa">Sem pressa</button>
-                <button type="button" class="select-option" data-value="Até 15 dias">Até 15 dias</button>
-                <button type="button" class="select-option" data-value="Até 7 dias">Até 7 dias</button>
-                <button type="button" class="select-option" data-value="Até 3 dias">Até 3 dias</button>
-                <button type="button" class="select-option" data-value="Para amanhã">Para amanhã</button>
-              </div>
-              <input type="hidden" name="prazo">
-            </div>
-            <small>O prazo será analisado antes da confirmação. Pedidos urgentes podem ter custo adicional.</small>
-          </div>
+<div class="field">
+<label>Quando deseja receber? *</label>
+<div class="custom-select" data-name="prazo">
+<button type="button" class="select-trigger" aria-expanded="false">
+<span class="selected-text placeholder">Selecione o prazo</span>
+<span class="arrow">⌄</span>
+</button>
+<div class="select-options">
+<button type="button" class="select-option" data-value="Sem pressa">Sem pressa</button>
+<button type="button" class="select-<button type="button" class="select-option" data-value="Até 15 dias">Até 15 dias</button>
+<button type="button" class="select-option" data-value="Até 7 dias">Até 7 dias</button>
+<button type="button" class="select-option" data-value="Até 3 dias">Até 3 dias</button>
+<button type="button" class="select-option" data-value="Para amanhã">Para amanhã</button>
+</div>
+<input type="hidden" name="prazo">
+</div>
+<small>O prazo será analisado antes da confirmação. Pedidos urgentes podem ter custo adicional.</small>
+</div>
 
-          <div class="field full">
-            <label for="recursos">Quais recursos deseja?</label>
-            <textarea id="recursos" name="recursos" placeholder="Ex.: login, painel ADM, WhatsApp, galeria, banco de dados..."></textarea>
-          </div>
-        </div>
+<div class="field full">
+<label for="recursos">Quais recursos deseja?</label>
+<textarea id="recursos" name="recursos" placeholder="Ex.: login, painel ADM, WhatsApp, galeria, banco de dados..."></textarea>
+</div>
+</div>
 
-        <div class="payment-note">
-          <strong>CONDIÇÕES DE PAGAMENTO</strong><br>
-          A entrada padrão é de 30% do valor final aprovado. Os 70% restantes serão pagos conforme as condições combinadas antes da contratação.
-          <br><br>
-          O valor escolhido representa seu orçamento e não necessariamente o preço final do projeto. O orçamento definitivo será informado após a análise da solicitação.
-        </div>
+<div class="payment-note">
+<strong>CONDIÇÕES DE PAGAMENTO</strong><br>
+A entrada padrão é de 30% do valor final aprovado. Os 70% restantes serão pagos conforme as condições combinadas antes da contratação.
+<br><br>
+O valor escolhido representa seu orçamento e não necessariamente o preço final do projeto. O orçamento definitivo será informado após a análise da solicitação.
+</div>
 
-        <button type="submit" class="btn btn-orcamento" id="btnOrcamento">
-          <svg class="spider-button" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M38 35 L17 12 L25 43 L7 35 L24 57 L9 70 L34 69 L27 91"/>
-            <path d="M62 35 L83 12 L75 43 L93 35 L76 57 L91 70 L66 69 L73 91"/>
-            <path d="M50 25 C32 38 34 59 50 78 C66 59 68 38 50 25Z"/>
-            <circle cx="43" cy="43" r="3"/>
-            <circle cx="57" cy="43" r="3"/>
-          </svg>
-          SOLICITAR ORÇAMENTO
-          <span>↗</span>
-        </button>
+<button type="submit" class="btn btn-orcamento" id="btnOrcamento">
+<svg class="spider-button" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M38 35 L17 12 L25 43 L7 35 L24 57 L9 70 L34 69 L27 91"/>
+<path d="M62 35 L83 12 L75 43 L93 35 L76 57 L91 70 L66 69 L73 91"/>
+<path d="M50 25 C32 38 34 59 50 78 C66 59 68 38 50 25Z"/>
+<circle cx="43" cy="43" r="3"/>
+<circle cx="57" cy="43" r="3"/>
+</svg>
+SOLICITAR ORÇAMENTO
+<span>↗</span>
+</button>
 
-        <p id="formMessage" class="form-message" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
+<p id="formMessage" class="form-message" aria-live="polite"></p>
+</form>
+</div>
+</div>
 </section>
 </main>
 
 <footer>
-  <div class="container footer-inner">
-    <div>
-      <a href="#inicio" class="logo">WEB<span>SPIDER</span></a>
-      <p>Transformando ideias em experiências digitais.</p>
-      <p>© <span id="year"></span> WEBSPIDER Digital Agency. Todos os direitos reservados.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#inicio">Início</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#orcamento">Orçamento</a>
-    </div>
-  </div>
+<div class="container footer-inner">
+<div>
+<a href="#inicio" class="logo">WEB<span>SPIDER</span></a>
+<p>Transformando ideias em experiências digitais.</p>
+<p>© <span id="year"></span> WEBSPIDER Digital Agency. Todos os direitos reservados.</p>
+</div>
+<div class="footer-links">
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#portfolio">Portfólio</a>
+<a href="#orcamento">Orçamento</a>
+</div>
+</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// CONFIGURAÇÃO SUPABASE
 const SUPABASE_URL = "https://buvlwwbdylfkhfeccgth.supabase.co";
-const SUPABASE_KEY = "sb_publishable_iPtaKnJ2W_WZuNV9BrkR5A_TCyhCgK3";
+const SUPABASE_KEY = "sb_publishable_iPtaKnJ2W_WZU_NV9BrkR5A_TCyhCgK3";
 const WHATSAPP_NUMBER = "5528999199658";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let supabaseClient = null;
+
+if (window.supabase && window.supabase.createClient) {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
 
 // MENU MOBILE
 const menuBtn = document.getElementById("menuBtn");
@@ -430,25 +426,30 @@ if (menuBtn && navlinks) {
 }
 
 // ANO AUTOMÁTICO
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 // SELETORES PERSONALIZADOS
 const selects = document.querySelectorAll(".custom-select");
 
-function fecharSelects() {
+function fecharSelects(excecao = null) {
   selects.forEach(select => {
-    select.classList.remove("active");
-    select.querySelector(".select-trigger").setAttribute("aria-expanded", "false");
+    if (select !== excecao) {
+      select.classList.remove("active");
+      const trigger = select.querySelector(".select-trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    }
   });
 }
 
 selects.forEach(select => {
   const trigger = select.querySelector(".select-trigger");
-  const texto = select.querySelector(".selected-text");
-  const hidden = select.querySelector('input[type="hidden"]');
-  const options = select.querySelectorAll(".select-option");
+  if (!trigger) return;
 
-  trigger.addEventListener("click", () => {
+  trigger.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+
     const abrir = !select.classList.contains("active");
     fecharSelects();
 
@@ -457,77 +458,102 @@ selects.forEach(select => {
       trigger.setAttribute("aria-expanded", "true");
     }
   });
-
-  options.forEach(option => {
-    option.addEventListener("click", () => {
-      hidden.value = option.dataset.value;
-      texto.textContent = option.dataset.value;
-      texto.classList.remove("placeholder");
-
-      options.forEach(item => item.classList.remove("selected"));
-      option.classList.add("selected");
-
-      select.classList.remove("active");
-      trigger.setAttribute("aria-expanded", "false");
-    });
-  });
 });
 
+// CLIQUE NAS OPÇÕES
 document.addEventListener("click", event => {
-  if (!event.target.closest(".custom-select")) fecharSelects();
+  const option = event.target.closest(".select-option");
+
+  if (option) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const select = option.closest(".custom-select");
+    if (!select) return;
+
+    const hidden = select.querySelector('input[type="hidden"]');
+    const texto = select.querySelector(".selected-text");
+    const trigger = select.querySelector(".select-trigger");
+
+    if (hidden && texto) {
+      hidden.value = option.dataset.value || "";
+      texto.textContent = option.dataset.value || "Selecione";
+      texto.classList.remove("placeholder");
+
+      select.querySelectorAll(".select-option").forEach(item => {
+        item.classList.toggle("selected", item === option);
+      });
+    }
+
+    select.classList.remove("active");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+    return;
+  }
+
+  if (!event.target.closest(".custom-select")) {
+    fecharSelects();
+  }
 });
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") fecharSelects();
 });
 
-// ENVIO DO ORÇAMENTO
+// ENVIO DO FORMULÁRIO
 const budgetForm = document.getElementById("budgetForm");
 const btnOrcamento = document.getElementById("btnOrcamento");
 const mensagemEl = document.getElementById("formMessage");
 
-budgetForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
+if (budgetForm) {
+  budgetForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-  if (!this.reportValidity()) return;
+    const form = this;
+    if (!form.reportValidity()) return;
 
-  const tipo = this.elements.tipo.value;
-  const investimentoTexto = this.elements.investimento.value;
-  const prazo = this.elements.prazo.value;
+    if (!supabaseClient) {
+      mensagemEl.textContent = "Não foi possível conectar ao sistema. Atualize a página e tente novamente.";
+      return;
+    }
 
-  if (!tipo || !investimentoTexto || !prazo) {
-    mensagemEl.textContent = "Selecione o tipo de projeto, o investimento e o prazo.";
-    return;
-  }
+    const tipo = form.elements.tipo.value;
+    const investimentoTexto = form.elements.investimento.value;
+    const prazo = form.elements.prazo.value;
 
-  const dados = new FormData(this);
+    if (!tipo || !investimentoTexto || !prazo) {
+      mensagemEl.textContent = "Selecione o tipo de projeto, o investimento e o prazo.";
+      return;
+    }
 
-  const pedido = {
-    nome: dados.get("nome").trim(),
-    sobrenome: dados.get("sobrenome").trim(),
-    telefone: dados.get("telefone").trim(),
-    email: dados.get("email").trim(),
-    tipo: tipo,
-    ideia: dados.get("ideia").trim(),
-    recursos: dados.get("recursos").trim() || null,
-    investimento: Number(investimentoTexto.replace(/\D/g, "")),
-    prazo: prazo,
-    status: "Pendente"
-  };
+    const investimento = Number(investimentoTexto.replace(/\D/g, ""));
+    const dados = new FormData(form);
 
-  const novaAba = window.open("about:blank", "_blank");
+    const pedido = {
+      nome: String(dados.get("nome") || "").trim(),
+      sobrenome: String(dados.get("sobrenome") || "").trim(),
+      telefone: String(dados.get("telefone") || "").trim(),
+      email: String(dados.get("email") || "").trim(),
+      tipo: tipo,
+      ideia: String(dados.get("ideia") || "").trim(),
+      recursos: String(dados.get("recursos") || "").trim() || null,
+      investimento: investimento,
+      prazo: prazo,
+      status: "Pendente"
+    };
 
-  mensagemEl.textContent = "Enviando sua solicitação...";
-  btnOrcamento.disabled = true;
+    const novaAba = window.open("about:blank", "_blank");
 
-  try {
-    const { error } = await supabaseClient
-      .from("orders")
-      .insert([pedido]);
+    mensagemEl.textContent = "Enviando sua solicitação...";
+    if (btnOrcamento) btnOrcamento.disabled = true;
 
-    if (error) throw error;
+    try {
+      const { error } = await supabaseClient
+        .from("orders")
+        .insert([pedido]);
 
-    const texto = `
+      if (error) throw error;
+
+      const texto = `
 WEBSPIDER - NOVA SOLICITAÇÃO DE ORÇAMENTO
 
 DADOS DO CLIENTE
@@ -545,49 +571,52 @@ Recursos desejados: ${pedido.recursos || "Não informado"}
 Solicito uma análise e uma proposta para este projeto.
 `;
 
-    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto);
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto);
 
-    mensagemEl.textContent = "Pedido salvo com sucesso! Abrindo WhatsApp...";
+      mensagemEl.textContent = "Pedido salvo com sucesso! Abrindo WhatsApp...";
 
-    if (novaAba) {
-      novaAba.location.href = url;
-    } else {
-      window.location.href = url;
-    }
+      if (novaAba) {
+        novaAba.location.href = url;
+      } else {
+        window.location.href = url;
+      }
 
-    this.reset();
+      form.reset();
 
-    selects.forEach(select => {
-      const textoSelect = select.querySelector(".selected-text");
-      const hidden = select.querySelector('input[type="hidden"]');
+      selects.forEach(select => {
+        const textoSelect = select.querySelector(".selected-text");
+        const hidden = select.querySelector('input[type="hidden"]');
 
-      hidden.value = "";
+        if (hidden) hidden.value = "";
 
-      textoSelect.textContent =
-        select.dataset.name === "tipo"
-          ? "Selecione o tipo de projeto"
-          : select.dataset.name === "investimento"
-            ? "Selecione o valor"
-            : "Selecione o prazo";
+        if (textoSelect) {
+          textoSelect.textContent =
+            select.dataset.name === "tipo"
+              ? "Selecione o tipo de projeto"
+              : select.dataset.name === "investimento"
+                ? "Selecione o valor"
+                : "Selecione o prazo";
 
-      textoSelect.classList.add("placeholder");
+          textoSelect.classList.add("placeholder");
+        }
 
-      select.querySelectorAll(".select-option").forEach(option => {
-        option.classList.remove("selected");
+        select.querySelectorAll(".select-option").forEach(option => {
+          option.classList.remove("selected");
+        });
       });
-    });
 
-  } catch (error) {
-    console.error(error);
+    } catch (error) {
+      console.error("Erro ao salvar pedido:", error);
 
-    if (novaAba) novaAba.close();
+      if (novaAba) novaAba.close();
 
-    mensagemEl.textContent = "Não foi possível salvar o pedido. Verifique a conexão e tente novamente.";
-  } finally {
-    btnOrcamento.disabled = false;
-  }
-});
+      mensagemEl.textContent = "Não foi possível salvar o pedido. Verifique a conexão e tente novamente.";
+    } finally {
+      if (btnOrcamento) btnOrcamento.disabled = false;
+    }
+  });
+}
 </script>
 
 </body>
-              </html>
+  </html>
