@@ -11,34 +11,31 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#050811;--bg2:#080e1b;--panel:#0b1424;--panel2:#0e1a2d;--blue:#168bff;--cyan:#35d7ff;--text:#f4f8ff;--muted:#9aabc2;--line:rgba(104,164,230,.17);--glow:0 0 35px rgba(22,139,255,.2);--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 80% 5%,rgba(0,113,255,.13),transparent 28%),radial-gradient(circle at 10% 40%,rgba(0,203,255,.06),transparent 28%),linear-gradient(180deg,#050811,#070d18 55%,#050811)}
-a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.container{width:min(1160px,calc(100% - 40px));margin:auto}.section{padding:100px 0}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.08;margin:0}h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.04em;margin:14px 0}p{color:var(--muted)}.section-intro{max-width:650px;margin-bottom:42px}.section-intro p{font-size:1.02rem}.gradient{background:linear-gradient(100deg,#fff 5%,#76c9ff 48%,#28d9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:12px;border:1px solid transparent;font-weight:800;cursor:pointer;transition:.25s}.btn-primary{background:linear-gradient(110deg,#0878ed,#13bde9);color:white;box-shadow:0 10px 30px rgba(0,130,255,.2)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(0,160,255,.32)}.btn-outline{border-color:rgba(85,174,255,.35);background:rgba(12,29,51,.55);color:#dff4ff}.btn-outline:hover{border-color:var(--cyan);background:rgba(22,139,255,.12)}.site-header{position:fixed;z-index:50;top:0;left:0;right:0;background:rgba(5,8,17,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:800;letter-spacing:.08em}.brand-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#0b83ff,#071c36);border:1px solid rgba(72,190,255,.5);box-shadow:var(--glow);font-size:21px}.brand small{display:block;color:#83a5c9;font-size:.57rem;letter-spacing:.25em;margin-top:-3px}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:.86rem;color:#b8c8dc;transition:.2s}.nav-links a:hover{color:var(--cyan)}.nav-cta{padding:10px 15px;font-size:.82rem}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:1.2rem}
-.hero{min-height:760px;padding:150px 0 90px;display:flex;align-items:center;position:relative;isolation:isolate}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px}.hero h1{font-size:clamp(3rem,6.6vw,5.6rem);letter-spacing:-.065em;margin:20px 0}.hero-copy{max-width:620px;font-size:1.08rem}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}.hero-note{display:flex;align-items:center;gap:10px;color:#8da4bf;font-size:.82rem}.status-dot{width:8px;height:8px;border-radius:50%;background:#30d99a;box-shadow:0 0 12px #30d99a}.hero-art{min-height:430px;position:relative;display:grid;place-items:center}.orb{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(40,177,255,.22);background:radial-gradient(circle,rgba(0,123,255,.17),rgba(5,14,29,.1) 55%,transparent 70%);box-shadow:inset 0 0 70px rgba(0,128,255,.08),0 0 90px rgba(0,105,255,.12);position:relative;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:12%;border:1px solid rgba(58,192,255,.3);border-radius:50%;transform:rotateX(68deg) rotateZ(25deg)}.orb:after{inset:3%;transform:rotateY(68deg) rotateZ(-30deg);border-color:rgba(34,126,255,.4)}.spider{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(7rem,17vw,12rem);filter:drop-shadow(0 0 24px rgba(30,165,255,.8));animation:float 5s ease-in-out infinite reverse}.orbit-label{position:absolute;padding:10px 14px;border:1px solid var(--line);background:rgba(8,20,37,.8);border-radius:12px;color:#c7e8ff;font-size:.75rem;box-shadow:var(--glow)}.label-one{top:14%;left:0}.label-two{right:-2%;top:34%}.label-three{bottom:13%;left:10%}@keyframes float{50%{transform:translateY(-13px)}}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:45px;max-width:570px}.stat{padding:15px;border-left:2px solid var(--blue);background:linear-gradient(90deg,rgba(17,91,161,.13),transparent)}.stat strong{display:block;font:700 1.25rem "Space Grotesk";color:#eaf7ff}.stat span{font-size:.76rem;color:#8fa5bf}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(14,28,49,.9),rgba(7,14,26,.85));transition:.25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-5px);border-color:rgba(45,177,255,.5);box-shadow:var(--glow)}.card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(18,133,255,.13);border:1px solid rgba(58,173,255,.24);font-size:1.35rem;margin-bottom:20px}.card h3{font-size:1.18rem;margin-bottom:10px}.card p{font-size:.91rem;margin:0}.service-tag{display:inline-block;color:#80d9ff;font-size:.72rem;margin-top:17px}
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.about-panel{min-height:340px;border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(0,132,255,.22),transparent 48%),linear-gradient(145deg,#0c1d33,#070c17);display:grid;place-items:center;position:relative;overflow:hidden}.about-panel .big-spider{font-size:9rem;filter:drop-shadow(0 0 24px #087dff)}.about-panel:after{content:"WEBSPIDER DIGITAL";position:absolute;bottom:22px;letter-spacing:.28em;font-size:.7rem;color:#8bbce7}.check-list{list-style:none;padding:0;margin:25px 0}.check-list li{padding:9px 0;color:#c1d2e5}.check-list li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:12px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;counter-reset:step}.step{padding:23px;border:1px solid var(--line);border-radius:17px;background:rgba(10,21,38,.7);counter-increment:step}.step:before{content:"0" counter(step);display:block;font:700 1.7rem "Space Grotesk";color:var(--cyan);margin-bottom:15px}.step h3{font-size:1.05rem}.step p{font-size:.88rem;margin-bottom:0}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.plan{padding:27px;border-radius:21px;border:1px solid var(--line);background:linear-gradient(150deg,#0d1a2d,#080e19)}.plan.featured{border-color:#168bff;box-shadow:0 0 35px rgba(22,139,255,.13);transform:translateY(-8px)}.plan .plan-label{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.plan h3{font-size:1.5rem;margin:12px 0}.plan .price{font:700 1.35rem "Space Grotesk";margin:17px 0;color:#eaf7ff}.plan ul{padding-left:18px;color:var(--muted);font-size:.9rem;min-height:130px}.plan li{margin:8px 0}.plan .btn{width:100%;margin-top:12px}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b1525}.project img{width:100%;height:190px;object-fit:cover;background:#101f34}.project-content{padding:18px}.project-content h3{font-size:1.1rem}.project-content p{font-size:.87rem}.project-content a{color:var(--cyan);font-size:.85rem;font-weight:700}.empty-projects{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed rgba(90,170,230,.3);border-radius:18px;color:var(--muted)}
-.testimonial-empty{padding:25px;border:1px dashed rgba(90,170,230,.3);border-radius:18px;color:var(--muted);text-align:center}
-.faq-list{max-width:850px}.faq-item{border-bottom:1px solid var(--line)}.faq-q{width:100%;text-align:left;background:none;border:0;color:#eaf4ff;padding:21px 4px;display:flex;justify-content:space-between;gap:20px;font-weight:700;cursor:pointer}.faq-a{display:none;padding:0 4px 20px;color:var(--muted)}.faq-item.open .faq-a{display:block}.faq-item.open .faq-q span{transform:rotate(45deg)}
-.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:start}.contact-info,.form-box{padding:27px;border:1px solid var(--line);border-radius:21px;background:rgba(10,21,38,.8)}.contact-line{padding:15px 0;border-bottom:1px solid var(--line);color:#c6d7e9}.contact-line:last-child{border:0}.contact-line small{display:block;color:#8198b4;font-size:.73rem;text-transform:uppercase;letter-spacing:.1em}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.82rem;color:#c7d8ea;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#07101e;border:1px solid rgba(111,163,216,.22);border-radius:10px;padding:13px;color:#f4f8ff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,215,255,.08)}.field textarea{min-height:115px;resize:vertical}.field option{background:#07101e}.form-note{font-size:.77rem;color:#8298b2}.form-status{font-size:.88rem;margin:12px 0 0;min-height:22px}.form-status.error{color:#ff9292}.form-status.success{color:#67e4b0}.form-submit{width:100%;margin-top:15px}
-.cta-band{padding:38px;border:1px solid rgba(39,157,255,.3);border-radius:24px;background:radial-gradient(circle at 85% 20%,rgba(0,149,255,.2),transparent 35%),linear-gradient(110deg,#0c1b30,#09111e);display:flex;justify-content:space-between;align-items:center;gap:25px}.cta-band h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:0}.cta-band p{margin-bottom:0}
-footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#040710}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.footer-links{display:grid;gap:9px;color:#91a6bf;font-size:.88rem}.footer-links a:hover{color:var(--cyan)}.copyright{border-top:1px solid var(--line);margin-top:35px;padding-top:20px;color:#70849d;font-size:.78rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#16c978;color:#fff;font-size:1.5rem;box-shadow:0 8px 25px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);transition:.2s}.whatsapp:hover{transform:translateY(-4px)}.back-top{position:fixed;right:25px;bottom:88px;width:42px;height:42px;border-radius:12px;background:#10243b;color:#bdeaff;border:1px solid var(--line);display:none;place-items:center;z-index:35;cursor:pointer}
-.reveal{opacity:0;transform:translateY(20px);transition:.65s}.reveal.visible{opacity:1;transform:none}
-@media(max-width:900px){.nav-links{gap:14px}.nav-links a{font-size:.78rem}.hero-grid{grid-template-columns:1fr}.hero{padding-top:130px}.hero-art{min-height:340px}.about-grid,.contact-grid{grid-template-columns:1fr}.cards,.project-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.container{width:min(100% - 30px,1160px)}.section{padding:75px 0}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 22px 22px;background:#07101e;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav-links.show{display:flex}.nav-links a{padding:8px 0;font-size:.95rem}.nav-cta{width:100%}.hero{min-height:auto;padding:125px 0 65px}.hero h1{font-size:clamp(2.8rem,14vw,4.2rem)}.hero-art{min-height:290px}.orb{width:270px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:1rem}.stat span{font-size:.66rem}.cards,.project-grid,.plans,.steps{grid-template-columns:1fr}.plan.featured{transform:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cta-band{padding:25px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.about-panel{min-height:260px}.about-panel .big-spider{font-size:7rem}}
+:root{color-scheme:dark;--bg:#020611;--bg2:#061126;--panel:#07162b;--panel2:#0a1d36;--blue:#078cff;--cyan:#20d9ff;--text:#f4f9ff;--muted:#9db0c8;--line:rgba(65,164,255,.28);--glow:0 0 30px rgba(0,145,255,.24);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.5;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 8%,rgba(0,111,255,.18),transparent 35%),radial-gradient(ellipse at 10% 60%,rgba(0,196,255,.09),transparent 30%),repeating-linear-gradient(130deg,transparent 0 115px,rgba(0,131,255,.035) 116px 117px,transparent 118px 230px),linear-gradient(#020611,#040b18 55%,#020611)}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;color-scheme:dark}.container{width:min(1180px,calc(100% - 42px));margin:auto}.section{padding:76px 0}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{content:"";width:20px;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.08;margin:0}h2{font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:-.04em;margin:10px 0}p{color:var(--muted)}.section-intro{max-width:660px;margin-bottom:28px}.section-intro p{font-size:.94rem;margin:8px 0}.gradient{background:linear-gradient(100deg,#fff,#61caff 50%,#13d9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:12px;border:1px solid transparent;font-weight:800;cursor:pointer;transition:.2s}.btn-primary{background:linear-gradient(110deg,#0878f5,#12c5ed);color:white;box-shadow:0 8px 28px rgba(0,143,255,.25)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,175,255,.35)}.btn-outline{border-color:#087ed0;background:rgba(5,22,43,.8);color:#e6f8ff}.btn-outline:hover{border-color:var(--cyan);box-shadow:var(--glow)}
+.site-header{position:fixed;z-index:50;inset:0 0 auto;background:rgba(2,6,17,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:800;letter-spacing:.07em}.brand-mark{width:43px;height:43px;display:grid;place-items:center;color:var(--cyan);filter:drop-shadow(0 0 9px #078cff)}.brand-mark svg{width:100%;height:100%}.brand small{display:block;color:#8eb7dc;font-size:.55rem;letter-spacing:.27em;margin-top:-3px}.nav-links{display:flex;align-items:center;gap:19px}.nav-links a{font-size:.78rem;color:#c5d6e9;white-space:nowrap}.nav-links a:hover{color:var(--cyan)}.nav-cta{font-size:.75rem;padding:9px 13px}.menu-toggle{display:none;background:#07172b;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:1.2rem}
+.hero{min-height:690px;padding:125px 0 48px;position:relative;isolation:isolate;overflow:hidden}.hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.65;background:repeating-radial-gradient(ellipse at 77% 57%,transparent 0 65px,rgba(0,139,255,.13) 66px 67px,transparent 68px 120px)}.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:18px}.hero h1{font-size:clamp(2.8rem,5.5vw,5.2rem);letter-spacing:-.065em;margin:17px 0}.hero-copy{max-width:490px;font-size:1rem;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin:24px 0 0}.hero-art{min-height:440px;position:relative;display:grid;place-items:center}.spider-stage{position:relative;width:min(570px,100%);aspect-ratio:1.22;display:grid;place-items:center}.spider-stage:before,.spider-stage:after{content:"";position:absolute;inset:8%;border:1px solid rgba(0,170,255,.38);border-radius:50%;transform:rotateX(68deg) rotateZ(15deg);box-shadow:0 0 28px rgba(0,135,255,.15)}.spider-stage:after{inset:1%;transform:rotateY(66deg) rotateZ(-20deg);border-color:rgba(0,210,255,.24)}.spider-svg{width:100%;max-width:560px;overflow:visible;filter:drop-shadow(0 0 12px #078cff) drop-shadow(0 0 30px rgba(0,130,255,.65));animation:spiderFloat 5s ease-in-out infinite}.spider-svg .leg{fill:none;stroke:url(#metal);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}.spider-svg .leg2{fill:none;stroke:#061b39;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.spider-svg .body{fill:url(#bodyMetal);stroke:#43cfff;stroke-width:3}.spider-svg .joint{fill:#07172c;stroke:#1dbdff;stroke-width:4}.spider-svg .eye{fill:#a9f5ff;filter:url(#eyeGlow)}.spider-svg .stripe{fill:none;stroke:#35dfff;stroke-width:3;opacity:.8}.spider-label{position:absolute;padding:8px 12px;border:1px solid var(--line);background:rgba(4,17,35,.86);border-radius:10px;color:#bceaff;font-size:.72rem;box-shadow:var(--glow)}.spider-label.one{top:12%;left:0}.spider-label.two{right:0;top:38%}.spider-label.three{bottom:10%;left:12%}@keyframes spiderFloat{50%{transform:translateY(-9px) scale(1.015)}}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.card{padding:17px 13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(10,29,53,.96),rgba(3,10,22,.96));transition:.2s;text-align:center}.card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:var(--glow)}.card-icon{font-size:1.6rem;color:#35caff;margin-bottom:8px}.card h3{font-size:.91rem}.card p{font-size:.78rem;margin:7px 0 0}.service-tag{display:none}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.about-panel{min-height:300px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(0,132,255,.27),transparent 48%),linear-gradient(145deg,#0b1c34,#030915);display:grid;place-items:center;position:relative;overflow:hidden}.about-panel:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at center,transparent 0 30px,rgba(0,174,255,.15) 31px 32px,transparent 33px 60px)}.about-panel .spider-svg{width:76%;z-index:1}.about-copy p{font-size:.94rem;max-width:520px}.check-list{list-style:none;padding:0;margin:17px 0}.check-list li{padding:5px 0;color:#c1d2e5;font-size:.88rem}.check-list li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:10px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.step{padding:15px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(7,20,38,.8);text-align:center}.step:before{content:"✓";display:grid;place-items:center;width:34px;height:34px;margin:0 auto 10px;border:1px solid var(--cyan);border-radius:50%;color:var(--cyan);box-shadow:0 0 15px rgba(0,174,255,.18)}.step h3{font-size:.85rem}.step p{display:none}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.plan{padding:23px 19px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(150deg,#0b1d35,#050c19);position:relative}.plan.featured{border:1.5px solid #0b9dff;box-shadow:0 0 28px rgba(0,145,255,.25)}.plan.featured:before{content:"MAIS POPULAR";position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:20px;background:linear-gradient(90deg,#0878f5,#18d2f5);font-size:.62rem;font-weight:900;white-space:nowrap}.plan .plan-label{color:var(--cyan);font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.plan h3{font-size:1.18rem;margin:10px 0}.plan p{font-size:.8rem;min-height:38px;margin:0}.plan .price{font:700 1rem "Space Grotesk";margin:13px 0;color:#eaf7ff}.plan ul{padding-left:16px;color:var(--muted);font-size:.78rem;min-height:95px}.plan li{margin:6px 0}.plan .btn{width:100%;font-size:.78rem;padding:10px}
+.project-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.project{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#08152a}.project img{width:100%;height:150px;object-fit:cover;background:#101f34}.project-content{padding:13px}.project-content h3{font-size:.95rem}.project-content p{font-size:.78rem;margin:6px 0}.project-content a{color:var(--cyan);font-size:.78rem;font-weight:700}.empty-projects,.testimonial-empty{grid-column:1/-1;text-align:center;padding:22px;border:1px dashed rgba(90,170,230,.3);border-radius:15px;color:var(--muted);font-size:.88rem}
+.bottom-grid{display:grid;grid-template-columns:.9fr .9fr 1.2fr;gap:15px;align-items:start}.testimonial-empty{min-height:125px}.faq-list{max-width:850px}.faq-item{border-bottom:1px solid var(--line)}.faq-q{width:100%;text-align:left;background:none;border:0;color:#eaf4ff;padding:14px 3px;display:flex;justify-content:space-between;gap:15px;font-weight:700;font-size:.86rem;cursor:pointer}.faq-a{display:none;padding:0 3px 14px;color:var(--muted);font-size:.82rem}.faq-item.open .faq-a{display:block}.faq-item.open .faq-q span{transform:rotate(45deg)}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:12px}.contact-info{display:none}.form-box{padding:19px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#081a32,#050c19);box-shadow:var(--glow)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:.75rem;color:#c7d8ea;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#040d1b;border:1px solid rgba(65,164,255,.32);border-radius:9px;padding:11px 12px;color:#f4f8ff;outline:none;font-size:.85rem}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,215,255,.08)}.field textarea{min-height:78px;resize:vertical}.field option{background:#07101e;color:#fff}.form-note{font-size:.7rem;color:#8298b2;margin:10px 0}.form-status{font-size:.82rem;margin:10px 0 0;min-height:20px}.form-status.error{color:#ff9292}.form-status.success{color:#67e4b0}.form-submit{width:100%;margin-top:5px}
+.cta-band{padding:28px;border:1px solid rgba(39,157,255,.3);border-radius:20px;background:radial-gradient(circle at 85% 20%,rgba(0,149,255,.2),transparent 35%),linear-gradient(110deg,#0c1b30,#09111e);display:flex;justify-content:space-between;align-items:center;gap:20px}.cta-band h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0}.cta-band p{margin:5px 0 0;font-size:.85rem}footer{padding:38px 0 20px;border-top:1px solid var(--line);background:#030711}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:25px}.footer-links{display:grid;gap:7px;color:#91a6bf;font-size:.82rem}.footer-links a:hover{color:var(--cyan)}.copyright{border-top:1px solid var(--line);margin-top:25px;padding-top:15px;color:#70849d;font-size:.72rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.whatsapp{position:fixed;right:18px;bottom:18px;z-index:40;width:53px;height:53px;border-radius:50%;display:grid;place-items:center;background:#10bd72;color:#fff;font-size:1.4rem;box-shadow:0 8px 25px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2)}.back-top{position:fixed;right:22px;bottom:80px;width:40px;height:40px;border-radius:11px;background:#10243b;color:#bdeaff;border:1px solid var(--line);display:none;place-items:center;z-index:35;cursor:pointer}.reveal{opacity:0;transform:translateY(14px);transition:.55s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:950px){.nav-links{gap:11px}.nav-links a{font-size:.72rem}.hero-grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(3,1fr)}.project-grid{grid-template-columns:repeat(2,1fr)}.bottom-grid{grid-template-columns:1fr 1fr}.bottom-grid .contact-grid{grid-column:1/-1}}
+@media(max-width:680px){.container{width:calc(100% - 30px)}.section{padding:55px 0}.nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:14px 22px 19px;background:#050d1b;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:5px}.nav-links.show{display:flex}.nav-links a{padding:9px 0;font-size:.9rem}.nav-cta{width:100%;padding:11px}.hero{min-height:auto;padding:105px 0 25px}.hero-grid{grid-template-columns:1fr;gap:0}.hero h1{font-size:clamp(2.7rem,12.5vw,4rem);margin:13px 0}.hero-copy{font-size:.9rem;max-width:420px}.hero-actions{margin:18px 0 0}.hero-actions .btn{font-size:.82rem;padding:11px 13px}.hero-art{min-height:255px;margin-top:0}.spider-stage{width:100%;max-width:430px;aspect-ratio:1.35}.spider-label{font-size:.6rem;padding:6px 8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:14px 9px}.card h3{font-size:.82rem}.about-grid{grid-template-columns:1fr;gap:18px}.about-panel{min-height:220px}.about-panel .spider-svg{width:70%}.about-copy p{font-size:.86rem}.check-list li{font-size:.8rem}.steps{grid-template-columns:repeat(3,1fr);gap:8px}.step{padding:12px 5px}.step h3{font-size:.75rem}.plans{display:flex;overflow-x:auto;gap:12px;padding:14px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#087ed0 #071326}.plan{flex:0 0 78%;scroll-snap-align:center;padding:20px 16px}.plan h3{font-size:1.1rem}.plan ul{min-height:80px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project img{height:115px}.project-content{padding:10px}.project-content h3{font-size:.82rem}.project-content p{font-size:.7rem}.bottom-grid{grid-template-columns:1fr;gap:20px}.form-grid{grid-template-columns:1fr 1fr;gap:9px}.field.full{grid-column:1/-1}.field label{font-size:.7rem}.field input,.field select,.field textarea{font-size:.8rem;padding:10px}.cta-band{padding:21px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr;gap:18px}.footer-grid>div:first-child{grid-column:1/-1}.brand-mark{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="container nav">
-    <a class="brand" href="#inicio" aria-label="WEBSPIDER início"><span class="brand-mark">🕷</span><span>WEBSPIDER<small>DIGITAL AGENCY</small></span></a>
+    <a class="brand" href="#inicio" aria-label="WEBSPIDER início"><span class="brand-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#28cfff" stroke-width="5" stroke-linecap="round"><path d="M42 35 22 18 12 30M38 45 15 40 8 52M38 56 15 65 12 79M44 65 28 84 30 94M58 35 78 18 88 30M62 45 85 40 92 52M62 56 85 65 88 79M56 65 72 84 70 94"/><path d="M50 19 42 35 50 43 58 35Z" fill="#087dff"/><ellipse cx="50" cy="56" rx="13" ry="21" fill="#061b37"/><path d="M43 49 35 57M57 49 65 57"/><circle cx="45" cy="49" r="3" fill="#d8fbff" stroke="none"/><circle cx="55" cy="49" r="3" fill="#d8fbff" stroke="none"/></g></svg></span><span>WEBSPIDER<small>DIGITAL AGENCY</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <nav class="nav-links" id="navLinks">
-      <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#projetos">Portfólio</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
+      <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#projetos">Portfólio</a><a href="#sobre">Quem Somos</a><a href="#planos">Planos</a><a href="#avaliacoes">Avaliações</a><a href="#faq">FAQ</a>
       <a class="btn btn-primary nav-cta" href="#orcamento">Solicitar orçamento ↗</a>
     </nav>
   </div>
@@ -50,21 +47,20 @@ footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#040710}.
     <div>
       <span class="eyebrow">Criatividade conectada à tecnologia</span>
       <h1>Seu próximo projeto merece uma <span class="gradient">presença digital</span> extraordinária.</h1>
-      <p class="hero-copy">Criamos experiências digitais modernas, funcionais e feitas para destacar ideias. Da primeira página ao projeto completo, sua visão ganha forma com a WEBSPIDER.</p>
+      <p class="hero-copy">Sites modernos, rápidos e personalizados para fazer sua marca se destacar.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#orcamento">Solicitar orçamento <span>↗</span></a><a class="btn btn-outline" href="#projetos">Explorar projetos</a></div>
       <div class="hero-note"><span class="status-dot"></span> Soluções digitais pensadas para cada projeto</div>
-      <div class="stats"><div class="stat"><strong>Design</strong><span>Identidade visual digital</span></div><div class="stat"><strong>Web</strong><span>Experiências responsivas</span></div><div class="stat"><strong>Ideias</strong><span>Soluções personalizadas</span></div></div>
     </div>
     <div class="hero-art" aria-label="Arte digital de uma aranha">
-      <div class="orb"></div><div class="spider">🕷️</div>
-      <span class="orbit-label label-one">Design estratégico</span><span class="orbit-label label-two">Tecnologia</span><span class="orbit-label label-three">Experiência digital</span>
+      <div class="spider-stage"><svg class="spider-svg" viewBox="0 0 600 430" role="img" aria-label="Aranha mecânica azul neon"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ceaff"/><stop offset=".35" stop-color="#087dff"/><stop offset=".7" stop-color="#061b3a"/><stop offset="1" stop-color="#42dfff"/></linearGradient><linearGradient id="bodyMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174c83"/><stop offset=".45" stop-color="#07162f"/><stop offset="1" stop-color="#0b9cff"/></linearGradient><filter id="eyeGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="leg"><path d="M245 185 180 135 100 105 45 145M235 210 155 190 80 205 28 260M240 240 160 270 95 330 48 350M260 260 205 330 180 390 140 410M355 185 420 135 500 105 555 145M365 210 445 190 520 205 572 260M360 240 440 270 505 330 552 350M340 260 395 330 420 390 460 410"/></g><g class="leg2"><path d="M245 185 180 135 100 105 45 145M235 210 155 190 80 205 28 260M240 240 160 270 95 330 48 350M260 260 205 330 180 390 140 410M355 185 420 135 500 105 555 145M365 210 445 190 520 205 572 260M360 240 440 270 505 330 552 350M340 260 395 330 420 390 460 410"/></g><g><circle class="joint" cx="180" cy="135" r="12"/><circle class="joint" cx="155" cy="190" r="12"/><circle class="joint" cx="160" cy="270" r="12"/><circle class="joint" cx="205" cy="330" r="12"/><circle class="joint" cx="420" cy="135" r="12"/><circle class="joint" cx="445" cy="190" r="12"/><circle class="joint" cx="440" cy="270" r="12"/><circle class="joint" cx="395" cy="330" r="12"/></g><path class="body" d="M300 112 C250 112 225 155 235 210 L252 280 Q300 325 348 280 L365 210 C375 155 350 112 300 112Z"/><path class="body" d="M300 68 268 120 300 145 332 120Z"/><path class="stripe" d="M270 155 300 175 330 155M260 220 300 240 340 220M270 270 300 285 330 270"/><ellipse class="body" cx="300" cy="190" rx="47" ry="35"/><path class="stripe" d="M278 190 290 199M322 190 310 199"/><ellipse class="eye" cx="282" cy="184" rx="8" ry="12"/><ellipse class="eye" cx="318" cy="184" rx="8" ry="12"/><path d="M276 235 260 260 278 253M324 235 340 260 322 253" fill="none" stroke="#55dfff" stroke-width="7" stroke-linecap="round"/></svg><span class="spider-label one">WEB DESIGN</span><span class="spider-label two">TECNOLOGIA</span><span class="spider-label three">NEON DIGITAL</span></div>
+
     </div>
   </div>
 </section>
 
 <section class="section" id="servicos">
  <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">O que fazemos</span><h2>Soluções para tirar suas <span class="gradient">ideias do papel.</span></h2><p>Cada projeto tem um objetivo. Escolhemos a estrutura e os recursos de acordo com o que você precisa construir.</p></div>
+  <div class="section-intro reveal"><span class="eyebrow">O que fazemos</span><h2>Soluções para tirar suas <span class="gradient">ideias do papel.</span></h2><p>Soluções digitais para cada ideia.</p></div>
   <div class="cards">
    <article class="card reveal"><div class="card-icon">⌘</div><h3>Sites institucionais</h3><p>Apresente sua marca, seus serviços e seus diferenciais em um site profissional e responsivo.</p><span class="service-tag">Presença digital</span></article>
    <article class="card reveal"><div class="card-icon">↗</div><h3>Landing pages</h3><p>Páginas focadas em uma oferta, campanha ou objetivo específico, com chamadas para ação claras.</p><span class="service-tag">Campanhas e divulgação</span></article>
@@ -78,16 +74,16 @@ footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#040710}.
 
 <section class="section" id="projetos">
  <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">Trabalhos selecionados</span><h2>Projetos que transformam <span class="gradient">possibilidades em realidade.</span></h2><p>Conheça os projetos publicados pela WEBSPIDER. Esta área pode ser atualizada diretamente pelo painel administrativo.</p></div>
+  <div class="section-intro reveal"><span class="eyebrow">Trabalhos selecionados</span><h2>Projetos que transformam <span class="gradient">possibilidades em realidade.</span></h2><p>Projetos selecionados pela WEBSPIDER.</p></div>
   <div class="project-grid" id="portfolioGrid"><div class="empty-projects">Carregando projetos...</div></div>
  </div>
 </section>
 
 <section class="section" id="sobre">
  <div class="container about-grid">
-  <div class="about-panel reveal"><div class="big-spider">🕷️</div></div>
-  <div class="reveal"><span class="eyebrow">Quem somos</span><h2>Uma ideia forte merece uma <span class="gradient">execução à altura.</span></h2><p>A WEBSPIDER é uma agência digital focada na criação de experiências web. Nosso objetivo é unir visual moderno, organização e funcionalidade para construir soluções que façam sentido para cada cliente.</p>
-   <ul class="check-list"><li>Projetos planejados conforme cada necessidade</li><li>Design adaptado para celular, tablet e computador</li><li>Comunicação clara durante o desenvolvimento</li><li>Foco em usabilidade, desempenho e apresentação</li></ul>
+  <div class="about-panel reveal"><svg class="spider-svg" viewBox="0 0 600 430" role="img" aria-label="Aranha mecânica azul neon"><defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ceaff"/><stop offset=".35" stop-color="#087dff"/><stop offset=".7" stop-color="#061b3a"/><stop offset="1" stop-color="#42dfff"/></linearGradient><linearGradient id="bodyMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174c83"/><stop offset=".45" stop-color="#07162f"/><stop offset="1" stop-color="#0b9cff"/></linearGradient><filter id="eyeGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="leg"><path d="M245 185 180 135 100 105 45 145M235 210 155 190 80 205 28 260M240 240 160 270 95 330 48 350M260 260 205 330 180 390 140 410M355 185 420 135 500 105 555 145M365 210 445 190 520 205 572 260M360 240 440 270 505 330 552 350M340 260 395 330 420 390 460 410"/></g><g class="leg2"><path d="M245 185 180 135 100 105 45 145M235 210 155 190 80 205 28 260M240 240 160 270 95 330 48 350M260 260 205 330 180 390 140 410M355 185 420 135 500 105 555 145M365 210 445 190 520 205 572 260M360 240 440 270 505 330 552 350M340 260 395 330 420 390 460 410"/></g><g><circle class="joint" cx="180" cy="135" r="12"/><circle class="joint" cx="155" cy="190" r="12"/><circle class="joint" cx="160" cy="270" r="12"/><circle class="joint" cx="205" cy="330" r="12"/><circle class="joint" cx="420" cy="135" r="12"/><circle class="joint" cx="445" cy="190" r="12"/><circle class="joint" cx="440" cy="270" r="12"/><circle class="joint" cx="395" cy="330" r="12"/></g><path class="body" d="M300 112 C250 112 225 155 235 210 L252 280 Q300 325 348 280 L365 210 C375 155 350 112 300 112Z"/><path class="body" d="M300 68 268 120 300 145 332 120Z"/><path class="stripe" d="M270 155 300 175 330 155M260 220 300 240 340 220M270 270 300 285 330 270"/><ellipse class="body" cx="300" cy="190" rx="47" ry="35"/><path class="stripe" d="M278 190 290 199M322 190 310 199"/><ellipse class="eye" cx="282" cy="184" rx="8" ry="12"/><ellipse class="eye" cx="318" cy="184" rx="8" ry="12"/><path d="M276 235 260 260 278 253M324 235 340 260 322 253" fill="none" stroke="#55dfff" stroke-width="7" stroke-linecap="round"/></svg></div>
+  <div class="reveal"><span class="eyebrow">Quem somos</span><h2>Mais que uma agência, <span class="gradient">um parceiro para sua ideia.</span></h2><p>Transformamos ideias em projetos digitais com visual marcante, qualidade e funcionalidade.</p>
+   <ul class="check-list"><li>Design moderno e responsivo</li><li>Projetos sob medida</li><li>Foco em qualidade e funcionalidade</li></ul>
    <a class="btn btn-outline" href="#orcamento">Vamos conversar ↗</a>
   </div>
  </div>
@@ -109,222 +105,60 @@ footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#040710}.
 
 <section class="section" id="planos">
  <div class="container">
-  <div class="section-intro reveal">
-   <span class="eyebrow">Planos e possibilidades</span>
-   <h2>Um ponto de partida para cada <span class="gradient">tipo de projeto.</span></h2>
-   <p>Os valores são definidos após entender o escopo. Assim, a proposta considera o que realmente será desenvolvido.</p>
-  </div>
-
+  <div class="section-intro reveal"><span class="eyebrow">Planos e possibilidades</span><h2>Um ponto de partida para cada <span class="gradient">tipo de projeto.</span></h2><p>Escolha o ponto de partida para sua ideia. Proposta sob medida após análise.</p></div>
   <div class="plans">
-   <article class="plan reveal">
-    <span class="plan-label">Essencial</span>
-    <h3>Presença digital</h3>
-    <p>Para quem precisa apresentar sua marca na internet.</p>
-    <div class="price">Sob consulta</div>
-    <ul>
-     <li>Site institucional enxuto</li>
-     <li>Layout responsivo</li>
-     <li>Seções essenciais</li>
-     <li>Formas de contato</li>
-    </ul>
-    <a class="btn btn-outline" href="#orcamento" data-plan="Essencial">Tenho interesse</a>
-   </article>
-
-   <article class="plan featured reveal">
-    <span class="plan-label">Mais completo</span>
-    <h3>Profissional</h3>
-    <p>Para projetos com mais conteúdo e necessidades específicas.</p>
-    <div class="price">Sob consulta</div>
-    <ul>
-     <li>Estrutura personalizada</li>
-     <li>Mais páginas e seções</li>
-     <li>Integrações conforme escopo</li>
-     <li>Recursos sob medida</li>
-    </ul>
-    <a class="btn btn-primary" href="#orcamento" data-plan="Profissional">Tenho interesse</a>
-   </article>
-
-   <article class="plan reveal">
-    <span class="plan-label">Personalizado</span>
-    <h3>Projeto especial</h3>
-    <p>Para ideias que precisam de uma solução própria.</p>
-    <div class="price">Orçamento personalizado</div>
-    <ul>
-     <li>Sistemas e painéis web</li>
-     <li>Funcionalidades específicas</li>
-     <li>Planejamento individual</li>
-     <li>Escopo definido em proposta</li>
-    </ul>
-    <a class="btn btn-outline" href="#orcamento" data-plan="Personalizado">Descrever meu projeto</a>
-   </article>
+   <article class="plan reveal"><span class="plan-label">Essencial</span><h3>Presença Digital</h3><p>Para quem precisa apresentar sua marca na internet.</p><div class="price">Sob consulta</div><ul><li>Site institucional enxuto</li><li>Layout responsivo</li><li>Seções essenciais</li><li>Formas de contato</li></ul><a class="btn btn-outline" href="#orcamento" data-plan="Essencial">Tenho interesse</a></article>
+   <article class="plan featured reveal"><span class="plan-label">Mais popular</span><h3>Profissional</h3><p>Para projetos com mais conteúdo e necessidades específicas.</p><div class="price">Sob consulta</div><ul><li>Estrutura personalizada</li><li>Mais páginas e seções</li><li>Integrações conforme escopo</li><li>Recursos sob medida</li></ul><a class="btn btn-primary" href="#orcamento" data-plan="Profissional">Tenho interesse</a></article>
+   <article class="plan reveal"><span class="plan-label">Sob medida</span><h3>Projeto Especial</h3><p>Para ideias que precisam de uma solução própria.</p><div class="price">Orçamento personalizado</div><ul><li>Sistemas e painéis web</li><li>Funcionalidades específicas</li><li>Planejamento individual</li><li>Escopo definido em proposta</li></ul><a class="btn btn-outline" href="#orcamento" data-plan="Personalizado">Descrever meu projeto</a></article>
   </div>
  </div>
 </section>
 
 <section class="section" id="avaliacoes">
  <div class="container">
-  <div class="section-intro reveal">
-   <span class="eyebrow">Experiências</span>
-   <h2>O que os clientes dizem.</h2>
-   <p>Este espaço será usado para exibir avaliações reais após serem cadastradas e aprovadas.</p>
-  </div>
-  <div class="testimonial-empty" id="reviewsArea">
-   As avaliações aparecerão aqui quando forem publicadas pela administração.
-  </div>
+  <div class="section-intro reveal"><span class="eyebrow">Experiências</span><h2>O que os clientes dizem.</h2><p>Avaliações de clientes serão exibidas aqui.</p></div>
+  <div class="testimonial-empty" id="reviewsArea">As avaliações aparecerão aqui quando forem publicadas pela administração.</div>
  </div>
 </section>
 
 <section class="section" id="faq">
  <div class="container">
-  <div class="section-intro reveal">
-   <span class="eyebrow">Dúvidas frequentes</span>
-   <h2>Respostas antes de <span class="gradient">começar.</span></h2>
-  </div>
-
+  <div class="section-intro reveal"><span class="eyebrow">Dúvidas frequentes</span><h2>Perguntas frequentes.</h2></div>
   <div class="faq-list">
-   <div class="faq-item">
-    <button class="faq-q">Como solicito um orçamento?<span>＋</span></button>
-    <div class="faq-a">Preencha o formulário desta página com seus dados e uma descrição da ideia. A solicitação será enviada para análise.</div>
-   </div>
-
-   <div class="faq-item">
-    <button class="faq-q">Quanto custa criar um site?<span>＋</span></button>
-    <div class="faq-a">O investimento depende do tipo de projeto, quantidade de páginas, funcionalidades e integrações. A proposta é preparada após entender o escopo.</div>
-   </div>
-
-   <div class="faq-item">
-    <button class="faq-q">Quanto tempo demora?<span>＋</span></button>
-    <div class="faq-a">O prazo varia conforme a complexidade e o conteúdo necessário. Ele será combinado na proposta antes do início do desenvolvimento.</div>
-   </div>
-
-   <div class="faq-item">
-    <button class="faq-q">Posso pedir alterações?<span>＋</span></button>
-    <div class="faq-a">Sim. As etapas de revisão e os ajustes incluídos devem ficar descritos na proposta.</div>
-   </div>
-
-   <div class="faq-item">
-    <button class="faq-q">O site funciona no celular?<span>＋</span></button>
-    <div class="faq-a">Os projetos são planejados para se adaptar a telas de celular, tablet e computador.</div>
-   </div>
-
-   <div class="faq-item">
-    <button class="faq-q">Vocês fazem manutenção?<span>＋</span></button>
-    <div class="faq-a">Podemos avaliar atualizações, correções e melhorias de acordo com a necessidade do projeto.</div>
-   </div>
+   <div class="faq-item"><button class="faq-q">Como solicito um orçamento?<span>＋</span></button><div class="faq-a">Preencha o formulário desta página com seus dados e uma descrição da ideia. A solicitação será enviada para análise.</div></div>
+   <div class="faq-item"><button class="faq-q">Quanto custa criar um site?<span>＋</span></button><div class="faq-a">O investimento depende do tipo de projeto, quantidade de páginas, funcionalidades e integrações. A proposta é preparada após entender o escopo.</div></div>
+   <div class="faq-item"><button class="faq-q">Quanto tempo demora?<span>＋</span></button><div class="faq-a">O prazo varia conforme a complexidade e o conteúdo necessário. Ele será combinado na proposta antes do início do desenvolvimento.</div></div>
+   <div class="faq-item"><button class="faq-q">Posso pedir alterações?<span>＋</span></button><div class="faq-a">Sim. As etapas de revisão e os ajustes incluídos devem ficar descritos na proposta para que todos saibam o que está previsto.</div></div>
+   <div class="faq-item"><button class="faq-q">O site funciona no celular?<span>＋</span></button><div class="faq-a">Os projetos são planejados para se adaptar a telas de celular, tablet e computador.</div></div>
+   <div class="faq-item"><button class="faq-q">Vocês fazem manutenção?<span>＋</span></button><div class="faq-a">Podemos avaliar atualizações, correções e melhorias de acordo com a necessidade do projeto.</div></div>
   </div>
  </div>
 </section>
 
 <section class="section" id="orcamento">
  <div class="container">
-  <div class="section-intro reveal">
-   <span class="eyebrow">Vamos tirar sua ideia do papel</span>
-   <h2>Conte para nós sobre seu <span class="gradient">próximo projeto.</span></h2>
-   <p>Preencha os campos abaixo. Quanto mais detalhes você compartilhar, melhor será a análise inicial.</p>
-  </div>
-
+  <div class="section-intro reveal"><span class="eyebrow">Vamos tirar sua ideia do papel</span><h2>Conte para nós sobre seu <span class="gradient">próximo projeto.</span></h2><p>Conte um pouco sobre seu projeto.</p></div>
   <div class="contact-grid">
-   <aside class="contact-info reveal">
-    <h3>Fale com a WEBSPIDER</h3>
-    <p>Escolha o canal que preferir ou envie sua solicitação pelo formulário.</p>
-
-    <div class="contact-line">
-     <small>WhatsApp</small>
-     <a href="https://wa.me/5528999199658" target="_blank" rel="noopener">Conversar pelo WhatsApp ↗</a>
-    </div>
-
-    <div class="contact-line">
-     <small>Atendimento</small>
-     <span>Mediante disponibilidade e alinhamento prévio</span>
-    </div>
-
-    <div class="contact-line">
-     <small>Solicitações</small>
-     <span>Os pedidos enviados passam por análise antes da confirmação.</span>
-    </div>
+   <aside class="contact-info reveal"><h3>Fale com a WEBSPIDER</h3><p>Escolha o canal que preferir ou envie sua solicitação pelo formulário.</p>
+    <div class="contact-line"><small>WhatsApp</small><a href="https://wa.me/5528999199658" target="_blank" rel="noopener">Conversar pelo WhatsApp ↗</a></div>
+    <div class="contact-line"><small>Atendimento</small><span>Mediante disponibilidade e alinhamento prévio</span></div>
+    <div class="contact-line"><small>Solicitações</small><span>Os pedidos enviados passam por análise antes da confirmação.</span></div>
    </aside>
-
    <div class="form-box reveal">
     <form id="quoteForm">
      <div class="form-grid">
-
-      <div class="field">
-       <label for="nome">Nome *</label>
-       <input id="nome" name="nome" required maxlength="80" placeholder="Seu nome">
-      </div>
-
-      <div class="field">
-       <label for="sobrenome">Sobrenome</label>
-       <input id="sobrenome" name="sobrenome" maxlength="80" placeholder="Seu sobrenome">
-      </div>
-
-      <div class="field">
-       <label for="telefone">WhatsApp *</label>
-       <input id="telefone" name="telefone" type="tel" required maxlength="30" placeholder="(00) 00000-0000">
-      </div>
-
-      <div class="field">
-       <label for="email">E-mail *</label>
-       <input id="email" name="email" type="email" required maxlength="120" placeholder="voce@email.com">
-      </div>
-
-      <div class="field full">
-       <label for="tipo">Tipo de projeto *</label>
-       <select id="tipo" name="tipo" required>
-        <option value="">Selecione uma opção</option>
-        <option>Site institucional</option>
-        <option>Landing page</option>
-        <option>Loja virtual</option>
-        <option>Sistema personalizado</option>
-        <option>Design de interface</option>
-        <option>Manutenção de site</option>
-        <option>Outro projeto</option>
-       </select>
-      </div>
-
-      <div class="field full">
-       <label for="ideia">Conte sua ideia *</label>
-       <textarea id="ideia" name="ideia" required maxlength="3000" placeholder="O que você deseja criar? Qual é o objetivo do projeto?"></textarea>
-      </div>
-
-      <div class="field full">
-       <label for="recursos">Recursos desejados</label>
-       <input id="recursos" name="recursos" maxlength="1000" placeholder="Ex.: formulário, galeria, painel, pagamentos...">
-      </div>
-
-      <div class="field">
-       <label for="investimento">Faixa de investimento</label>
-       <select id="investimento" name="investimento">
-        <option value="">Selecione</option>
-        <option>Até R$ 500</option>
-        <option>R$ 500 a R$ 1.000</option>
-        <option>R$ 1.000 a R$ 2.500</option>
-        <option>R$ 2.500 a R$ 5.000</option>
-        <option>Acima de R$ 5.000</option>
-        <option>Preciso de orientação</option>
-       </select>
-      </div>
-
-      <div class="field">
-       <label for="prazo">Prazo desejado</label>
-       <select id="prazo" name="prazo">
-        <option value="">Selecione</option>
-        <option>Sem pressa</option>
-        <option>Até 30 dias</option>
-        <option>Até 15 dias</option>
-        <option>Até 7 dias</option>
-        <option>Tenho uma data específica</option>
-       </select>
-      </div>
-
+      <div class="field"><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="given-name" required maxlength="80" placeholder="Seu nome"></div>
+      <div class="field"><label for="sobrenome">Sobrenome</label><input id="sobrenome" name="sobrenome" autocomplete="family-name" maxlength="80" placeholder="Seu sobrenome"></div>
+      <div class="field"><label for="telefone">WhatsApp *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required maxlength="30" placeholder="(00) 00000-0000"></div>
+      <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="voce@email.com"></div>
+      <div class="field full"><label for="tipo">Tipo de projeto *</label><select id="tipo" name="tipo" required><option value="">Selecione uma opção</option><option>Site institucional</option><option>Landing page</option><option>Loja virtual</option><option>Sistema personalizado</option><option>Design de interface</option><option>Manutenção de site</option><option>Outro projeto</option></select></div>
+      <div class="field full"><label for="ideia">Conte sua ideia *</label><textarea id="ideia" name="ideia" required maxlength="3000" placeholder="O que você deseja criar? Qual é o objetivo do projeto?"></textarea></div>
+      <div class="field full"><label for="recursos">Recursos desejados</label><input id="recursos" name="recursos" maxlength="1000" placeholder="Ex.: formulário, galeria, painel, pagamentos..."></div>
+      <div class="field"><label for="investimento">Faixa de investimento</label><select id="investimento" name="investimento"><option value="">Selecione</option><option>Até R$ 500</option><option>R$ 500 a R$ 1.000</option><option>R$ 1.000 a R$ 2.500</option><option>R$ 2.500 a R$ 5.000</option><option>Acima de R$ 5.000</option><option>Preciso de orientação</option></select></div>
+      <div class="field"><label for="prazo">Prazo desejado</label><select id="prazo" name="prazo"><option value="">Selecione</option><option>Sem pressa</option><option>Até 30 dias</option><option>Até 15 dias</option><option>Até 7 dias</option><option>Tenho uma data específica</option></select></div>
      </div>
-
      <p class="form-note">Ao enviar, você concorda que os dados sejam usados para responder à sua solicitação. O envio não representa contratação nem confirmação de prazo ou valor.</p>
-
-     <button class="btn btn-primary form-submit" id="submitQuote" type="submit">
-      Enviar solicitação ↗
-     </button>
-
+     <button class="btn btn-primary form-submit" id="submitQuote" type="submit">Enviar solicitação ↗</button>
      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
    </div>
@@ -333,226 +167,90 @@ footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#040710}.
 </section>
 
 <section class="section" style="padding-top:0">
- <div class="container">
-  <div class="cta-band reveal">
-   <div>
-    <span class="eyebrow">Seu projeto começa aqui</span>
-    <h2>Vamos construir algo <span class="gradient">extraordinário?</span></h2>
-    <p>Uma boa ideia merece um espaço digital à altura.</p>
-   </div>
-   <a class="btn btn-primary" href="#orcamento">Solicitar orçamento ↗</a>
-  </div>
- </div>
+ <div class="container"><div class="cta-band reveal"><div><span class="eyebrow">Seu projeto começa aqui</span><h2>Vamos construir algo <span class="gradient">extraordinário?</span></h2><p>Uma boa ideia merece um espaço digital à altura.</p></div><a class="btn btn-primary" href="#orcamento">Solicitar orçamento ↗</a></div></div>
 </section>
 </main>
 
 <footer>
  <div class="container">
   <div class="footer-grid">
-
-   <div>
-    <a class="brand" href="#inicio">
-     <span class="brand-mark">🕷</span>
-     <span>WEBSPIDER<small>DIGITAL AGENCY</small></span>
-    </a>
-    <p>Ideias conectadas. Experiências digitais construídas com propósito.</p>
-   </div>
-
-   <div>
-    <h3 style="font-size:1rem;margin-bottom:14px">Navegação</h3>
-    <div class="footer-links">
-     <a href="#servicos">Serviços</a>
-     <a href="#projetos">Portfólio</a>
-     <a href="#sobre">Sobre</a>
-     <a href="#planos">Planos</a>
-    </div>
-   </div>
-
-   <div>
-    <h3 style="font-size:1rem;margin-bottom:14px">Contato</h3>
-    <div class="footer-links">
-     <a href="#orcamento">Solicitar orçamento</a>
-     <a href="https://wa.me/5528999199658" target="_blank" rel="noopener">WhatsApp</a>
-     <a href="#faq">Perguntas frequentes</a>
-     <a href="#privacidade" id="privacyLink">Privacidade</a>
-    </div>
-   </div>
-
+   <div><a class="brand" href="#inicio"><span class="brand-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#28cfff" stroke-width="5" stroke-linecap="round"><path d="M42 35 22 18 12 30M38 45 15 40 8 52M38 56 15 65 12 79M44 65 28 84 30 94M58 35 78 18 88 30M62 45 85 40 92 52M62 56 85 65 88 79M56 65 72 84 70 94"/><path d="M50 19 42 35 50 43 58 35Z" fill="#087dff"/><ellipse cx="50" cy="56" rx="13" ry="21" fill="#061b37"/><path d="M43 49 35 57M57 49 65 57"/><circle cx="45" cy="49" r="3" fill="#d8fbff" stroke="none"/><circle cx="55" cy="49" r="3" fill="#d8fbff" stroke="none"/></g></svg></span><span>WEBSPIDER<small>DIGITAL AGENCY</small></span></a><p>Ideias conectadas. Experiências digitais construídas com propósito.</p></div>
+   <div><h3 style="font-size:1rem;margin-bottom:14px">Navegação</h3><div class="footer-links"><a href="#servicos">Serviços</a><a href="#projetos">Portfólio</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a></div></div>
+   <div><h3 style="font-size:1rem;margin-bottom:14px">Contato</h3><div class="footer-links"><a href="#orcamento">Solicitar orçamento</a><a href="https://wa.me/5528999199658" target="_blank" rel="noopener">WhatsApp</a><a href="#faq">Perguntas frequentes</a><a href="#privacidade" id="privacyLink">Privacidade</a></div></div>
   </div>
-
-  <div class="copyright">
-   <span>© <span id="year"></span> WEBSPIDER Digital Agency. Todos os direitos reservados.</span>
-   <span>Feito para conectar ideias à tecnologia. 🕷️</span>
-  </div>
+  <div class="copyright"><span>© <span id="year"></span> WEBSPIDER Digital Agency. Todos os direitos reservados.</span><span>Ideias conectadas. Experiências digitais construídas com propósito.</span></div>
  </div>
 </footer>
-
 <a class="whatsapp" href="https://wa.me/5528999199658" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">✆</a>
 <button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
 
 <script>
-/* CONFIGURAÇÃO SUPABASE */
+/* CONFIGURAÇÃO SUPABASE: usando a chave pública (publishable/anon), nunca uma service_role no navegador. */
 const SUPABASE_URL = "https://buvlwwbdylfkhfeccgth.supabase.co";
 const SUPABASE_KEY = "sb_publishable_iPtaKnJ2W_WZuNV9BrkR5A_TCyhCgK3";
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
-
-menuToggle.addEventListener("click",()=>{
- const opened=navLinks.classList.toggle("show");
- menuToggle.setAttribute("aria-expanded",String(opened));
- menuToggle.textContent=opened?"✕":"☰";
-});
-
-navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
- navLinks.classList.remove("show");
- menuToggle.setAttribute("aria-expanded","false");
- menuToggle.textContent="☰";
-}));
-
+menuToggle.addEventListener("click",()=>{const opened=navLinks.classList.toggle("show");menuToggle.setAttribute("aria-expanded",String(opened));menuToggle.textContent=opened?"✕":"☰"});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("show");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰"}));
 document.getElementById("year").textContent=new Date().getFullYear();
 
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){
-  entry.target.classList.add("visible");
-  observer.unobserve(entry.target);
- }
-}),{threshold:.12});
-
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-document.querySelectorAll(".faq-q").forEach(btn=>btn.addEventListener("click",()=>{
- btn.parentElement.classList.toggle("open");
-}));
-
-document.querySelectorAll("[data-plan]").forEach(btn=>btn.addEventListener("click",()=>{
- document.getElementById("tipo").value="Outro projeto";
- document.getElementById("ideia").value="Tenho interesse no plano "+btn.dataset.plan+". Gostaria de receber uma proposta.";
-}));
+document.querySelectorAll(".faq-q").forEach(btn=>btn.addEventListener("click",()=>btn.parentElement.classList.toggle("open")));
+document.querySelectorAll("[data-plan]").forEach(btn=>btn.addEventListener("click",()=>{const tipo=document.getElementById("tipo");tipo.value="Outro projeto";document.getElementById("ideia").value="Tenho interesse no plano "+btn.dataset.plan+". Gostaria de receber uma proposta."; }));
 
 const backTop=document.getElementById("backTop");
-
-window.addEventListener("scroll",()=>{
- backTop.style.display=window.scrollY>500?"grid":"none";
-});
-
-backTop.addEventListener("click",()=>{
- window.scrollTo({top:0,behavior:"smooth"});
-});
+window.addEventListener("scroll",()=>{backTop.style.display=window.scrollY>500?"grid":"none"});
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 
 async function carregarPortfolio(){
  const grid=document.getElementById("portfolioGrid");
-
- if(!db){
-  grid.innerHTML='<div class="empty-projects">Não foi possível iniciar a conexão com o portfólio.</div>';
-  return;
- }
-
+ if(!db){grid.innerHTML='<div class="empty-projects">Não foi possível iniciar a conexão com o portfólio.</div>';return}
  try{
-  const {data,error}=await db.from("portfolio")
-   .select("id,title,description,image_url,project_url")
-   .eq("published",true)
-   .order("created_at",{ascending:false})
-   .limit(9);
-
+  const {data,error}=await db.from("portfolio").select("id,title,description,image_url,project_url").eq("published",true).order("created_at",{ascending:false}).limit(9);
   if(error)throw error;
-
-  if(!data||!data.length){
-   grid.innerHTML='<div class="empty-projects">Novos projetos serão apresentados aqui em breve.</div>';
-   return;
-  }
-
+  if(!data||!data.length){grid.innerHTML='<div class="empty-projects">Novos projetos serão apresentados aqui em breve.</div>';return}
   grid.innerHTML=data.map(item=>{
    const title=escapeHTML(item.title||"Projeto WEBSPIDER");
    const desc=escapeHTML(item.description||"Conheça este projeto.");
    const image=item.image_url?escapeAttr(item.image_url):"";
-
-   const img=image
-    ?`<img src="${image}" alt="${title}" loading="lazy">`
-    :'<div style="height:190px;display:grid;place-items:center;color:#6ecbff;font-size:3rem">🕸️</div>';
-
-   const link=item.project_url
-    ?`<a href="${escapeAttr(item.project_url)}" target="_blank" rel="noopener">Visitar projeto ↗</a>`
-    :"";
-
+   const img=image?`<img src="${image}" alt="${title}" loading="lazy">`:'<div style="height:190px;display:grid;place-items:center;color:#6ecbff;font-size:3rem">🕸️</div>';
+   const link=item.project_url?`<a href="${escapeAttr(item.project_url)}" target="_blank" rel="noopener">Visitar projeto ↗</a>`:"";
    return `<article class="project">${img}<div class="project-content"><h3>${title}</h3><p>${desc}</p>${link}</div></article>`;
   }).join("");
-
- }catch(err){
-  console.error("Erro ao carregar portfólio:",err);
-  grid.innerHTML='<div class="empty-projects">O portfólio está temporariamente indisponível. Tente novamente mais tarde.</div>';
- }
+ }catch(err){console.error("Erro ao carregar portfólio:",err);grid.innerHTML='<div class="empty-projects">O portfólio está temporariamente indisponível. Tente novamente mais tarde.</div>'}
 }
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,ch=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[ch]));
-}
-
-function escapeAttr(value){
- return escapeHTML(value);
-}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function escapeAttr(value){return escapeHTML(value)}
 
 document.getElementById("quoteForm").addEventListener("submit",async event=>{
  event.preventDefault();
-
- const form=event.currentTarget;
- const button=document.getElementById("submitQuote");
- const status=document.getElementById("formStatus");
-
+ const form=event.currentTarget,button=document.getElementById("submitQuote"),status=document.getElementById("formStatus");
  const values=Object.fromEntries(new FormData(form).entries());
-
  const payload={
-  nome:values.nome.trim(),
-  sobrenome:values.sobrenome.trim()||null,
-  telefone:values.telefone.trim(),
-  email:values.email.trim(),
-  tipo:values.tipo,
-  ideia:values.ideia.trim(),
+  nome:values.nome.trim(),sobrenome:values.sobrenome.trim()||null,
+  telefone:values.telefone.trim(),email:values.email.trim(),
+  tipo:values.tipo,ideia:values.ideia.trim(),
   recursos:values.recursos.trim()||null,
-  investimento:values.investimento||null,
-  prazo:values.prazo||null,
+  investimento:values.investimento||null,prazo:values.prazo||null,
   status:"Pendente"
  };
-
- if(!db){
-  status.textContent="Não foi possível conectar ao sistema. Tente novamente mais tarde.";
-  status.className="form-status error";
-  return;
- }
-
- button.disabled=true;
- button.textContent="Enviando...";
- status.textContent="";
- status.className="form-status";
-
+ if(!db){status.textContent="Não foi possível conectar ao sistema. Tente novamente mais tarde.";status.className="form-status error";return}
+ button.disabled=true;button.textContent="Enviando...";status.textContent="";status.className="form-status";
  try{
   const {error}=await db.from("orders").insert([payload]);
-
   if(error)throw error;
-
-  status.textContent="Solicitação enviada! A equipe WEBSPIDER poderá analisar seus dados e entrar em contato.";
-  status.className="form-status success";
-  form.reset();
-
+  status.textContent="Solicitação enviada! A equipe WEBSPIDER poderá analisar seus dados e entrar em contato.";status.className="form-status success";form.reset();
  }catch(err){
   console.error("Erro ao enviar orçamento:",err);
-  status.textContent="Não foi possível enviar agora. Verifique sua conexão ou entre em contato pelo WhatsApp.";
-  status.className="form-status error";
-
- }finally{
-  button.disabled=false;
-  button.textContent="Enviar solicitação ↗";
- }
+  status.textContent="Não foi possível enviar agora. Verifique sua conexão ou entre em contato pelo WhatsApp.";status.className="form-status error";
+ }finally{button.disabled=false;button.textContent="Enviar solicitação ↗"}
 });
 
 carregarPortfolio();
 </script>
 </body>
-  </html>
+</html>
