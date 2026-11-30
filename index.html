@@ -1,262 +1,189 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050811">
-<meta name="description" content="WEBSPIDER Digital Agency. Criação de sites, landing pages, lojas virtuais e soluções digitais personalizadas.">
-<title>WEBSPIDER | Digital Agency</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--bg:#050811;--bg2:#080e1b;--panel:#0b1424;--panel2:#0e1a2d;--blue:#168bff;--cyan:#35d7ff;--text:#f4f8ff;--muted:#9aabc2;--line:rgba(104,164,230,.17);--glow:0 0 35px rgba(22,139,255,.2);--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 80% 5%,rgba(0,113,255,.13),transparent 28%),radial-gradient(circle at 10% 40%,rgba(0,203,255,.06),transparent 28%),linear-gradient(180deg,#050811,#070d18 55%,#050811)}
-a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.container{width:min(1160px,calc(100% - 40px));margin:auto}.section{padding:100px 0}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.08;margin:0}h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.04em;margin:14px 0}p{color:var(--muted)}.section-intro{max-width:650px;margin-bottom:42px}.section-intro p{font-size:1.02rem}.gradient{background:linear-gradient(100deg,#fff 5%,#76c9ff 48%,#28d9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:12px;border:1px solid transparent;font-weight:800;cursor:pointer;transition:.25s}.btn-primary{background:linear-gradient(110deg,#0878ed,#13bde9);color:white;box-shadow:0 10px 30px rgba(0,130,255,.2)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(0,160,255,.32)}.btn-outline{border-color:rgba(85,174,255,.35);background:rgba(12,29,51,.55);color:#dff4ff}.btn-outline:hover{border-color:var(--cyan);background:rgba(22,139,255,.12)}.site-header{position:fixed;z-index:50;top:0;left:0;right:0;background:rgba(5,8,17,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:800;letter-spacing:.08em}.brand-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#0b83ff,#071c36);border:1px solid rgba(72,190,255,.5);box-shadow:var(--glow);font-size:21px}.brand small{display:block;color:#83a5c9;font-size:.57rem;letter-spacing:.25em;margin-top:-3px}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:.86rem;color:#b8c8dc;transition:.2s}.nav-links a:hover{color:var(--cyan)}.nav-cta{padding:10px 15px;font-size:.82rem}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:1.2rem}
-.hero{min-height:760px;padding:150px 0 90px;display:flex;align-items:center;position:relative;isolation:isolate}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px}.hero h1{font-size:clamp(3rem,6.6vw,5.6rem);letter-spacing:-.065em;margin:20px 0}.hero-copy{max-width:620px;font-size:1.08rem}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}.hero-note{display:flex;align-items:center;gap:10px;color:#8da4bf;font-size:.82rem}.status-dot{width:8px;height:8px;border-radius:50%;background:#30d99a;box-shadow:0 0 12px #30d99a}.hero-art{min-height:430px;position:relative;display:grid;place-items:center}.orb{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(40,177,255,.22);background:radial-gradient(circle,rgba(0,123,255,.17),rgba(5,14,29,.1) 55%,transparent 70%);box-shadow:inset 0 0 70px rgba(0,128,255,.08),0 0 90px rgba(0,105,255,.12);position:relative;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:12%;border:1px solid rgba(58,192,255,.3);border-radius:50%;transform:rotateX(68deg) rotateZ(25deg)}.orb:after{inset:3%;transform:rotateY(68deg) rotateZ(-30deg);border-color:rgba(34,126,255,.4)}.spider{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(7rem,17vw,12rem);filter:drop-shadow(0 0 24px rgba(30,165,255,.8));animation:float 5s ease-in-out infinite reverse}.orbit-label{position:absolute;padding:10px 14px;border:1px solid var(--line);background:rgba(8,20,37,.8);border-radius:12px;color:#c7e8ff;font-size:.75rem;box-shadow:var(--glow)}.label-one{top:14%;left:0}.label-two{right:-2%;top:34%}.label-three{bottom:13%;left:10%}@keyframes float{50%{transform:translateY(-13px)}}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:45px;max-width:570px}.stat{padding:15px;border-left:2px solid var(--blue);background:linear-gradient(90deg,rgba(17,91,161,.13),transparent)}.stat strong{display:block;font:700 1.25rem "Space Grotesk";color:#eaf7ff}.stat span{font-size:.76rem;color:#8fa5bf}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(14,28,49,.9),rgba(7,14,26,.85));transition:.25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-5px);border-color:rgba(45,177,255,.5);box-shadow:var(--glow)}.card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(18,133,255,.13);border:1px solid rgba(58,173,255,.24);font-size:1.35rem;margin-bottom:20px}.card h3{font-size:1.18rem;margin-bottom:10px}.card p{font-size:.91rem;margin:0}.service-tag{display:inline-block;color:#80d9ff;font-size:.72rem;margin-top:17px}
-.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.about-panel{min-height:340px;border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(0,132,255,.22),transparent 48%),linear-gradient(145deg,#0c1d33,#070c17);display:grid;place-items:center;position:relative;overflow:hidden}.about-panel .big-spider{font-size:9rem;filter:drop-shadow(0 0 24px #087dff)}.about-panel:after{content:"WEBSPIDER DIGITAL";position:absolute;bottom:22px;letter-spacing:.28em;font-size:.7rem;color:#8bbce7}.check-list{list-style:none;padding:0;margin:25px 0}.check-list li{padding:9px 0;color:#c1d2e5}.check-list li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:12px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;counter-reset:step}.step{padding:23px;border:1px solid var(--line);border-radius:17px;background:rgba(10,21,38,.7);counter-increment:step}.step:before{content:"0" counter(step);display:block;font:700 1.7rem "Space Grotesk";color:var(--cyan);margin-bottom:15px}.step h3{font-size:1.05rem}.step p{font-size:.88rem;margin-bottom:0}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.plan{padding:27px;border-radius:21px;border:1px solid var(--line);background:linear-gradient(150deg,#0d1a2d,#080e19)}.plan.featured{border-color:#168bff;box-shadow:0 0 35px rgba(22,139,255,.13);transform:translateY(-8px)}.plan .plan-label{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.plan h3{font-size:1.5rem;margin:12px 0}.plan .price{font:700 1.35rem "Space Grotesk";margin:17px 0;color:#eaf7ff}.plan ul{padding-left:18px;color:var(--muted);font-size:.9rem;min-height:130px}.plan li{margin:8px 0}.plan .btn{width:100%;margin-top:12px}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b1525}.project img{width:100%;height:190px;object-fit:cover;background:#101f34}.project-content{padding:18px}.project-content h3{font-size:1.1rem}.project-content p{font-size:.87rem}.project-content a{color:var(--cyan);font-size:.85rem;font-weight:700}.empty-projects{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed rgba(90,170,230,.3);border-radius:18px;color:var(--muted)}
-.testimonial-empty{padding:25px;border:1px dashed rgba(90,170,230,.3);border-radius:18px;color:var(--muted);text-align:center}
-.faq-list{max-width:850px}.faq-item{border-bottom:1px solid var(--line)}.faq-q{width:100%;text-align:left;background:none;border:0;color:#eaf4ff;padding:21px 4px;display:flex;justify-content:space-between;gap:20px;font-weight:700;cursor:pointer}.faq-a{display:none;padding:0 4px 20px;color:var(--muted)}.faq-item.open .faq-a{display:block}.faq-item.open .faq-q span{transform:rotate(45deg)}
-.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:start}.contact-info,.form-box{padding:27px;border:1px solid var(--line);border-radius:21px;background:rgba(10,21,38,.8)}.contact-line{padding:15px 0;border-bottom:1px solid var(--line);color:#c6d7e9}.contact-line:last-child{border:0}.contact-line small{display:block;color:#8198b4;font-size:.73rem;text-transform:uppercase;letter-spacing:.1em}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.82rem;color:#c7d8ea;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#07101e;border:1px solid rgba(111,163,216,.22);border-radius:10px;padding:13px;color:#f4f8ff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,215,255,.08)}.field textarea{min-height:115px;resize:vertical}.field option{background:#07101e;color:#f4f8ff}.field select{cursor:pointer}.field select:hover{border-color:rgba(53,215,255,.55)}.form-note{font-size:.77rem;color:#8298b2}.form-status{font-size:.88rem;margin:12px 0 0;min-height:22px}.form-status.error{color:#ff9292}.form-status.success{color:#67e4b0}.form-submit{width:100%;margin-top:15px}
-.cta-band{padding:38px;border:1px solid rgba(39,157,255,.3);border-radius:24px;background:radial-gradient(circle at 85% 20%,rgba(0,149,255,.2),transparent 35%),linear-gradient(110deg,#0c1b30,#09111e);display:flex;justify-content:space-between;align-items:center;gap:25px}.cta-band h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:0}.cta-band p{margin-bottom:0}
-footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#040710}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.footer-links{display:grid;gap:9px;color:#91a6bf;font-size:.88rem}.footer-links a:hover{color:var(--cyan)}.copyright{border-top:1px solid var(--line);margin-top:35px;padding-top:20px;color:#70849d;font-size:.78rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#16c978;color:#fff;font-size:1.5rem;box-shadow:0 8px 25px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);transition:.2s}.whatsapp:hover{transform:translateY(-4px)}.back-top{position:fixed;right:25px;bottom:88px;width:42px;height:42px;border-radius:12px;background:#10243b;color:#bdeaff;border:1px solid var(--line);display:none;place-items:center;z-index:35;cursor:pointer}
-.reveal{opacity:0;transform:translateY(20px);transition:.65s}.reveal.visible{opacity:1;transform:none}
-@media(max-width:900px){.nav-links{gap:14px}.nav-links a{font-size:.78rem}.hero-grid{grid-template-columns:1fr}.hero{padding-top:130px}.hero-art{min-height:340px}.about-grid,.contact-grid{grid-template-columns:1fr}.cards,.project-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.container{width:min(100% - 30px,1160px)}.section{padding:75px 0}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 22px 22px;background:#07101e;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav-links.show{display:flex}.nav-links a{padding:8px 0;font-size:.95rem}.nav-cta{width:100%}.hero{min-height:auto;padding:125px 0 65px}.hero h1{font-size:clamp(2.8rem,14vw,4.2rem)}.hero-art{min-height:290px}.orb{width:270px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:1rem}.stat span{font-size:.66rem}.cards,.project-grid,.plans,.steps{grid-template-columns:1fr}.plan.featured{transform:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cta-band{padding:25px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.about-panel{min-height:260px}.about-panel .big-spider{font-size:7rem}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="WEBSPIDER Digital Agency: sites, landing pages e soluções digitais personalizadas.">
+  <title>WEBSPIDER | Digital Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header class="site-header">
+<header class="header">
   <div class="container nav">
-    <a class="brand" href="#inicio" aria-label="WEBSPIDER início"><span class="brand-mark">🕷</span><span>WEBSPIDER<small>DIGITAL AGENCY</small></span></a>
+    <a class="brand" href="#inicio" aria-label="WEBSPIDER início">
+      <span class="brand-symbol" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M36 38 15 18 8 30 28 49 13 65 24 75 42 58M64 38 85 18 92 30 72 49 87 65 76 75 58 58M38 42 25 35M62 42 75 35M38 60 28 82M62 60 72 82" /><path d="M50 27 66 42 62 65 50 77 38 65 34 42Z" /><path d="M43 48 50 42 57 48 55 59 50 64 45 59Z" /></svg>
+      </span>
+      <span class="brand-name">WEB<span>SPIDER</span><small>DIGITAL AGENCY</small></span>
+    </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <nav class="nav-links" id="navLinks">
-      <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#projetos">Portfólio</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a>
-      <a class="btn btn-primary nav-cta" href="#orcamento">Solicitar orçamento ↗</a>
+      <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#projetos">Portfólio</a><a href="#sobre">Quem somos</a><a href="#planos">Planos</a>
+      <a class="button button-small" href="#orcamento">Solicitar orçamento <span>↗</span></a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="hero" id="inicio">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow">Criatividade conectada à tecnologia</span>
-      <h1>Seu próximo projeto merece uma <span class="gradient">presença digital</span> extraordinária.</h1>
-      <p class="hero-copy">Criamos experiências digitais modernas, funcionais e feitas para destacar ideias. Da primeira página ao projeto completo, sua visão ganha forma com a WEBSPIDER.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="#orcamento">Solicitar orçamento <span>↗</span></a><a class="btn btn-outline" href="#projetos">Explorar projetos</a></div>
-      <div class="hero-note"><span class="status-dot"></span> Soluções digitais pensadas para cada projeto</div>
-      <div class="stats"><div class="stat"><strong>Design</strong><span>Identidade visual digital</span></div><div class="stat"><strong>Web</strong><span>Experiências responsivas</span></div><div class="stat"><strong>Ideias</strong><span>Soluções personalizadas</span></div></div>
+  <div class="hero-grid-lines"></div>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i> TECNOLOGIA • CRIATIVIDADE • RESULTADO</div>
+      <h1>IDEIAS QUE<br>GANHAM <span class="blue-text">VIDA</span><br>NA WEB<span class="blue-text">.</span></h1>
+      <p class="hero-description">Criamos experiências digitais marcantes para transformar sua ideia em presença online.</p>
+      <div class="hero-actions">
+        <a class="button" href="#orcamento">COMEÇAR MEU PROJETO <span>↗</span></a>
+        <a class="button button-ghost" href="#projetos">VER PORTFÓLIO</a>
+      </div>
+      <div class="hero-proof"><span class="pulse"></span> SOLUÇÕES DIGITAIS SOB MEDIDA</div>
     </div>
-    <div class="hero-art" aria-label="Arte digital de uma aranha">
-      <div class="orb"></div><div class="spider">🕷️</div>
-      <span class="orbit-label label-one">Design estratégico</span><span class="orbit-label label-two">Tecnologia</span><span class="orbit-label label-three">Experiência digital</span>
+    <div class="hero-visual" aria-label="Símbolo geométrico de aranha da WEBSPIDER">
+      <div class="tech-ring ring-one"></div><div class="tech-ring ring-two"></div>
+      <div class="spider-glow"></div>
+      <svg class="hero-spider" viewBox="0 0 520 460" role="img" aria-label="Aranha tecnológica azul">
+        <defs><linearGradient id="spiderStroke" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8af4ff"/><stop offset=".48" stop-color="#168bff"/><stop offset="1" stop-color="#0750bd"/></linearGradient><filter id="neon"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <g fill="none" stroke="url(#spiderStroke)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)">
+          <path d="M204 175 145 112 77 86 36 121 84 159 52 213 112 228 158 202"/>
+          <path d="M316 175 375 112 443 86 484 121 436 159 468 213 408 228 362 202"/>
+          <path d="M194 210 127 218 82 281 31 302 58 350 126 326 177 275"/>
+          <path d="M326 210 393 218 438 281 489 302 462 350 394 326 343 275"/>
+          <path d="M208 260 162 316 153 378 190 414 229 361 242 304"/>
+          <path d="M312 260 358 316 367 378 330 414 291 361 278 304"/>
+          <path d="M205 150 260 118 315 150 337 235 313 300 260 340 207 300 183 235Z"/>
+          <path d="M221 186 260 164 299 186 289 247 260 270 231 247Z"/>
+        </g>
+        <path d="M226 206 260 187 294 206 285 246 260 265 235 246Z" fill="#071b38" stroke="#6ceeff" stroke-width="4"/>
+        <path d="M242 221 260 211 278 221 273 242 260 252 247 242Z" fill="#1a9cff"/>
+        <text x="260" y="305" fill="#b8f7ff" font-family="Arial,sans-serif" font-size="25" font-weight="900" text-anchor="middle" letter-spacing="4">W</text>
+      </svg>
+      <div class="floating-chip chip-top"><b>01</b> DESIGN INTELIGENTE</div>
+      <div class="floating-chip chip-bottom"><b>02</b> EXPERIÊNCIA DIGITAL</div>
+      <div class="visual-caption">WEBSPIDER <span> / DIGITAL SYSTEM</span></div>
+    </div>
+  </div>
+  <div class="hero-bottom container"><span>01 — CRIAMOS</span><span>02 — CONECTAMOS</span><span>03 — EVOLUÍMOS</span></div>
+</section>
+
+<section class="section services-section" id="servicos">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow"><i></i> O QUE FAZEMOS</div><h2>TECNOLOGIA COM<br><span class="blue-text">PROPÓSITO.</span></h2></div><p>Da ideia ao lançamento, desenvolvemos soluções digitais com visual forte e funcionamento pensado para pessoas.</p></div>
+    <div class="service-grid">
+      <article class="service-card"><span class="card-number">01</span><div class="service-icon">⌘</div><h3>Sites profissionais</h3><p>Apresente sua marca com uma presença digital moderna, rápida e responsiva.</p><span class="card-line"></span></article>
+      <article class="service-card"><span class="card-number">02</span><div class="service-icon">↗</div><h3>Landing pages</h3><p>Páginas objetivas para divulgar serviços, campanhas e ideias.</p><span class="card-line"></span></article>
+      <article class="service-card"><span class="card-number">03</span><div class="service-icon">▦</div><h3>Lojas virtuais</h3><p>Uma vitrine digital organizada para apresentar seus produtos.</p><span class="card-line"></span></article>
+      <article class="service-card"><span class="card-number">04</span><div class="service-icon">⚙</div><h3>Sistemas web</h3><p>Painéis, formulários e ferramentas criadas para necessidades específicas.</p><span class="card-line"></span></article>
+      <article class="service-card"><span class="card-number">05</span><div class="service-icon">✦</div><h3>Design de interface</h3><p>Layouts consistentes, navegação intuitiva e identidade visual digital.</p><span class="card-line"></span></article>
+      <article class="service-card"><span class="card-number">06</span><div class="service-icon">⟳</div><h3>Manutenção</h3><p>Correções, atualizações e melhorias para projetos existentes.</p><span class="card-line"></span></article>
     </div>
   </div>
 </section>
 
-<section class="section" id="servicos">
- <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">O que fazemos</span><h2>Soluções para tirar suas <span class="gradient">ideias do papel.</span></h2><p>Cada projeto tem um objetivo. Escolhemos a estrutura e os recursos de acordo com o que você precisa construir.</p></div>
-  <div class="cards">
-   <article class="card reveal"><div class="card-icon">⌘</div><h3>Sites institucionais</h3><p>Apresente sua marca, seus serviços e seus diferenciais em um site profissional e responsivo.</p><span class="service-tag">Presença digital</span></article>
-   <article class="card reveal"><div class="card-icon">↗</div><h3>Landing pages</h3><p>Páginas focadas em uma oferta, campanha ou objetivo específico, com chamadas para ação claras.</p><span class="service-tag">Campanhas e divulgação</span></article>
-   <article class="card reveal"><div class="card-icon">▦</div><h3>Lojas virtuais</h3><p>Estruturas para apresentar produtos, organizar categorias e facilitar a jornada de compra.</p><span class="service-tag">Comércio digital</span></article>
-   <article class="card reveal"><div class="card-icon">⚙</div><h3>Sistemas personalizados</h3><p>Painéis, formulários e ferramentas web planejados para necessidades específicas.</p><span class="service-tag">Soluções sob medida</span></article>
-   <article class="card reveal"><div class="card-icon">✦</div><h3>UI e design web</h3><p>Interfaces organizadas, identidade visual consistente e experiências fáceis de navegar.</p><span class="service-tag">Design e experiência</span></article>
-   <article class="card reveal"><div class="card-icon">⟳</div><h3>Manutenção e melhorias</h3><p>Ajustes, atualizações visuais, correções e evolução de projetos já existentes.</p><span class="service-tag">Suporte e evolução</span></article>
+<section class="portfolio-section section" id="projetos">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow"><i></i> TRABALHOS SELECIONADOS</div><h2>FEITO PARA<br><span class="blue-text">SE DESTACAR.</span></h2></div><p>Projetos publicados pela WEBSPIDER. As novidades adicionadas no painel administrativo aparecem aqui.</p></div>
+    <div class="project-grid" id="portfolioGrid"><div class="empty-projects">Carregando projetos...</div></div>
   </div>
- </div>
 </section>
 
-<section class="section" id="projetos">
- <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">Trabalhos selecionados</span><h2>Projetos que transformam <span class="gradient">possibilidades em realidade.</span></h2><p>Conheça os projetos publicados pela WEBSPIDER. Esta área pode ser atualizada diretamente pelo painel administrativo.</p></div>
-  <div class="project-grid" id="portfolioGrid"><div class="empty-projects">Carregando projetos...</div></div>
- </div>
-</section>
-
-<section class="section" id="sobre">
- <div class="container about-grid">
-  <div class="about-panel reveal"><div class="big-spider">🕷️</div></div>
-  <div class="reveal"><span class="eyebrow">Quem somos</span><h2>Uma ideia forte merece uma <span class="gradient">execução à altura.</span></h2><p>A WEBSPIDER é uma agência digital focada na criação de experiências web. Nosso objetivo é unir visual moderno, organização e funcionalidade para construir soluções que façam sentido para cada cliente.</p>
-   <ul class="check-list"><li>Projetos planejados conforme cada necessidade</li><li>Design adaptado para celular, tablet e computador</li><li>Comunicação clara durante o desenvolvimento</li><li>Foco em usabilidade, desempenho e apresentação</li></ul>
-   <a class="btn btn-outline" href="#orcamento">Vamos conversar ↗</a>
+<section class="about-section section" id="sobre">
+  <div class="container about-layout">
+    <div class="about-art">
+      <div class="about-grid-pattern"></div>
+      <svg viewBox="0 0 300 300" class="about-spider" aria-hidden="true"><g fill="none" stroke="#42cfff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="m118 112-54-45-40 8 20 42-20 38 48 13 42-29M182 112l54-45 40 8-20 42 20 38-48 13-42-29M116 166l-55 31-24 47 44 18 41-52M184 166l55 31 24 47-44 18-41-52M126 190l-27 51 25 31 26-39M174 190l27 51-25 31-26-39M121 95l29-24 29 24 15 68-44 43-44-43z"/></g><path d="m150 113 22 14-7 34-15 14-15-14-7-34z" fill="#0b8cff" stroke="#a4f5ff" stroke-width="3"/><text x="150" y="157" fill="white" font-size="25" text-anchor="middle" font-weight="bold">W</text></svg>
+      <span class="about-stamp">W / SPIDER</span>
+    </div>
+    <div class="about-copy"><div class="eyebrow"><i></i> QUEM SOMOS</div><h2>NÃO É SÓ UM SITE.<br>É A SUA <span class="blue-text">MARCA</span><br>NO MUNDO DIGITAL.</h2><p>A WEBSPIDER une criatividade e tecnologia para transformar ideias em experiências digitais. Cada projeto é pensado para ter identidade, clareza e funcionalidade.</p>
+      <ul class="check-list"><li>Visual personalizado e responsivo</li><li>Planejamento de acordo com cada projeto</li><li>Foco em navegação e funcionamento</li><li>Comunicação clara durante o desenvolvimento</li></ul>
+      <a class="text-link" href="#orcamento">CONHEÇA NOSSO PROCESSO <span>↗</span></a>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="section" id="processo">
- <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">Nosso processo</span><h2>Do primeiro contato à <span class="gradient">entrega final.</span></h2><p>Um caminho organizado ajuda a manter expectativas, prioridades e etapas bem definidas.</p></div>
-  <div class="steps">
-   <article class="step reveal"><h3>Solicitação</h3><p>Você conta sua ideia, seus objetivos e o que espera do projeto.</p></article>
-   <article class="step reveal"><h3>Análise e proposta</h3><p>Avaliamos o escopo e conversamos sobre possibilidades, prazo e investimento.</p></article>
-   <article class="step reveal"><h3>Planejamento</h3><p>Definimos estrutura, conteúdo, referências e funcionalidades.</p></article>
-   <article class="step reveal"><h3>Desenvolvimento</h3><p>Construímos o projeto e acompanhamos os pontos combinados.</p></article>
-   <article class="step reveal"><h3>Revisão</h3><p>Conferimos o funcionamento e avaliamos os ajustes previstos.</p></article>
-   <article class="step reveal"><h3>Entrega</h3><p>Finalizamos e orientamos sobre a publicação e próximos passos.</p></article>
+<section class="process-section section" id="processo">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow"><i></i> COMO FUNCIONA</div><h2>DO CONCEITO À<br><span class="blue-text">REALIDADE.</span></h2></div><p>Um processo simples e transparente para tirar seu projeto do papel.</p></div>
+    <div class="process-grid">
+      <article class="process-item"><span>01</span><h3>Você apresenta</h3><p>Conta sua ideia, seus objetivos e o que precisa.</p></article>
+      <article class="process-item"><span>02</span><h3>Nós planejamos</h3><p>Analisamos o escopo e alinhamos proposta e prazo.</p></article>
+      <article class="process-item"><span>03</span><h3>Nós construímos</h3><p>Desenvolvemos, revisamos e preparamos a entrega.</p></article>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="section" id="planos">
- <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">Planos e possibilidades</span><h2>Um ponto de partida para cada <span class="gradient">tipo de projeto.</span></h2><p>Escolha o ponto de partida ideal para seu projeto. Recursos extras ou necessidades específicas podem ser avaliados à parte.</p></div>
-  <div class="plans">
-   <article class="plan reveal"><span class="plan-label">Essencial</span><h3>Presença Digital</h3><p>Para quem precisa apresentar sua marca na internet.</p><div class="price">R$ 50</div><ul><li>Site institucional enxuto</li><li>Layout responsivo</li><li>Seções essenciais</li><li>Formas de contato</li></ul><a class="btn btn-outline" href="#orcamento" data-plan="Presença Digital">Tenho interesse</a></article>
-   <article class="plan featured reveal"><span class="plan-label">Mais completo</span><h3>Profissional</h3><p>Para projetos com mais conteúdo e necessidades específicas.</p><div class="price">R$ 150</div><ul><li>Estrutura personalizada</li><li>Mais páginas e seções</li><li>Integrações conforme escopo</li><li>Recursos sob medida</li></ul><a class="btn btn-primary" href="#orcamento" data-plan="Profissional">Tenho interesse</a></article>
-   <article class="plan reveal"><span class="plan-label">Personalizado</span><h3>Projeto Especial</h3><p>Para ideias que precisam de uma solução própria.</p><div class="price">R$ 300</div><ul><li>Sistemas e painéis web</li><li>Funcionalidades específicas</li><li>Planejamento individual</li><li>Escopo definido em proposta</li></ul><a class="btn btn-outline" href="#orcamento" data-plan="Projeto Especial">Descrever meu projeto</a></article>
+<section class="plans-section section" id="planos">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow"><i></i> PLANOS WEBSPIDER</div><h2>ESCOLHA SEU<br><span class="blue-text">PONTO DE PARTIDA.</span></h2></div><p>Valores iniciais dos planos. Recursos extras e necessidades específicas são avaliados na proposta.</p></div>
+    <div class="plans-grid">
+      <article class="plan-card"><div class="plan-top"><span>01 / ESSENCIAL</span><span class="plan-orbit">✳</span></div><h3>Presença<br>Digital</h3><p>Para começar a apresentar sua marca na internet.</p><div class="plan-price"><small>A PARTIR DE</small><strong>R$ 50</strong></div><ul><li>Site institucional enxuto</li><li>Layout responsivo</li><li>Seções essenciais</li><li>Formas de contato</li></ul><a class="button button-outline" href="#orcamento" data-plan="Presença Digital">ESCOLHER PLANO ↗</a></article>
+      <article class="plan-card plan-featured"><div class="popular-tag">MAIS ESCOLHIDO</div><div class="plan-top"><span>02 / PROFISSIONAL</span><span class="plan-orbit">✦</span></div><h3>Profissional</h3><p>Para projetos com mais conteúdo e recursos.</p><div class="plan-price"><small>A PARTIR DE</small><strong>R$ 150</strong></div><ul><li>Estrutura personalizada</li><li>Mais páginas e seções</li><li>Integrações conforme escopo</li><li>Recursos sob medida</li></ul><a class="button" href="#orcamento" data-plan="Profissional">ESCOLHER PLANO ↗</a></article>
+      <article class="plan-card"><div class="plan-top"><span>03 / EXCLUSIVO</span><span class="plan-orbit">⌘</span></div><h3>Projeto<br>Especial</h3><p>Para ideias que precisam de uma solução própria.</p><div class="plan-price"><small>A PARTIR DE</small><strong>R$ 300</strong></div><ul><li>Sistemas e painéis web</li><li>Funcionalidades específicas</li><li>Planejamento individual</li><li>Escopo definido em proposta</li></ul><a class="button button-outline" href="#orcamento" data-plan="Projeto Especial">ESCOLHER PLANO ↗</a></article>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="section" id="avaliacoes">
- <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">Experiências</span><h2>O que os clientes dizem.</h2><p>Este espaço será usado para exibir avaliações reais após serem cadastradas e aprovadas.</p></div>
-  <div class="testimonial-empty" id="reviewsArea">As avaliações aparecerão aqui quando forem publicadas pela administração.</div>
- </div>
-</section>
-
-<section class="section" id="faq">
- <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">Dúvidas frequentes</span><h2>Respostas antes de <span class="gradient">começar.</span></h2></div>
-  <div class="faq-list">
-   <div class="faq-item"><button class="faq-q">Como solicito um orçamento?<span>＋</span></button><div class="faq-a">Preencha o formulário desta página com seus dados e uma descrição da ideia. A solicitação será enviada para análise.</div></div>
-   <div class="faq-item"><button class="faq-q">Quanto custa criar um site?<span>＋</span></button><div class="faq-a">O investimento depende do tipo de projeto, quantidade de páginas, funcionalidades e integrações. A proposta é preparada após entender o escopo.</div></div>
-   <div class="faq-item"><button class="faq-q">Quanto tempo demora?<span>＋</span></button><div class="faq-a">O prazo varia conforme a complexidade e o conteúdo necessário. Ele será combinado na proposta antes do início do desenvolvimento.</div></div>
-   <div class="faq-item"><button class="faq-q">Posso pedir alterações?<span>＋</span></button><div class="faq-a">Sim. As etapas de revisão e os ajustes incluídos devem ficar descritos na proposta para que todos saibam o que está previsto.</div></div>
-   <div class="faq-item"><button class="faq-q">O site funciona no celular?<span>＋</span></button><div class="faq-a">Os projetos são planejados para se adaptar a telas de celular, tablet e computador.</div></div>
-   <div class="faq-item"><button class="faq-q">Vocês fazem manutenção?<span>＋</span></button><div class="faq-a">Podemos avaliar atualizações, correções e melhorias de acordo com a necessidade do projeto.</div></div>
+<section class="reviews-section section" id="avaliacoes">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow"><i></i> AVALIAÇÕES</div><h2>CONFIANÇA SE<br>CONSTRÓI COM <span class="blue-text">RESULTADOS.</span></h2></div><p>As avaliações reais serão exibidas aqui depois de publicadas pela administração.</p></div>
+    <div class="reviews-box" id="reviewsArea"><span class="review-stars">★★★★★</span><p>As avaliações dos clientes aparecerão aqui em breve.</p></div>
   </div>
- </div>
 </section>
 
-<section class="section" id="orcamento">
- <div class="container">
-  <div class="section-intro reveal"><span class="eyebrow">Vamos tirar sua ideia do papel</span><h2>Conte para nós sobre seu <span class="gradient">próximo projeto.</span></h2><p>Preencha os campos abaixo. Quanto mais detalhes você compartilhar, melhor será a análise inicial.</p></div>
-  <div class="contact-grid">
-   <aside class="contact-info reveal"><h3>Fale com a WEBSPIDER</h3><p>Escolha o canal que preferir ou envie sua solicitação pelo formulário.</p>
-    <div class="contact-line"><small>WhatsApp</small><a href="https://wa.me/5528999199658" target="_blank" rel="noopener">Conversar pelo WhatsApp ↗</a></div>
-    <div class="contact-line"><small>Atendimento</small><span>Mediante disponibilidade e alinhamento prévio</span></div>
-    <div class="contact-line"><small>Solicitações</small><span>Os pedidos enviados passam por análise antes da confirmação.</span></div>
-   </aside>
-   <div class="form-box reveal">
-    <form id="quoteForm">
-     <div class="form-grid">
-      <div class="field"><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="given-name" required maxlength="80" placeholder="Seu nome"></div>
-      <div class="field"><label for="sobrenome">Sobrenome</label><input id="sobrenome" name="sobrenome" autocomplete="family-name" maxlength="80" placeholder="Seu sobrenome"></div>
-      <div class="field"><label for="telefone">WhatsApp *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required maxlength="30" placeholder="(00) 00000-0000"></div>
-      <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="voce@email.com"></div>
-      <div class="field full"><label for="tipo">Tipo de projeto *</label><select id="tipo" name="tipo" required><option value="">Selecione uma opção</option><option>Site institucional</option><option>Landing page</option><option>Loja virtual</option><option>Sistema personalizado</option><option>Design de interface</option><option>Manutenção de site</option><option>Outro projeto</option></select></div>
-      <div class="field full"><label for="ideia">Conte sua ideia *</label><textarea id="ideia" name="ideia" required maxlength="3000" placeholder="O que você deseja criar? Qual é o objetivo do projeto?"></textarea></div>
-      <div class="field full"><label for="recursos">Recursos desejados</label><input id="recursos" name="recursos" maxlength="1000" placeholder="Ex.: formulário, galeria, painel, pagamentos..."></div>
-      <div class="field"><label for="investimento">Faixa de investimento</label><select id="investimento" name="investimento"><option value="">Selecione</option><option value="50">R$ 50</option><option value="100">R$ 100</option><option value="200">R$ 200</option><option value="300">R$ 300</option><option value="400">R$ 400</option><option value="500">R$ 500</option><option value="combinar">Valor a combinar</option></select></div>
-      <div class="field"><label for="prazo">Prazo desejado</label><select id="prazo" name="prazo"><option value="">Selecione</option><option>Sem pressa</option><option>Até 30 dias</option><option>Até 15 dias</option><option>Até 7 dias</option><option>Tenho uma data específica</option></select></div>
-     </div>
-     <p class="form-note">Ao enviar, você concorda que os dados sejam usados para responder à sua solicitação. O envio não representa contratação nem confirmação de prazo ou valor.</p>
-     <button class="btn btn-primary form-submit" id="submitQuote" type="submit">Enviar solicitação ↗</button>
-     <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-    </form>
-   </div>
+<section class="faq-section section" id="faq">
+  <div class="container faq-layout">
+    <div><div class="eyebrow"><i></i> FAQ</div><h2>AINDA TEM<br><span class="blue-text">DÚVIDAS?</span></h2><p>Algumas respostas para você começar com segurança.</p></div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">Como solicito um orçamento?<span>+</span></button><div class="faq-answer">Preencha o formulário com seus dados e uma descrição da ideia. A solicitação será analisada antes da proposta.</div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">O valor do plano é final?<span>+</span></button><div class="faq-answer">Os valores apresentados são pontos de partida. Funcionalidades extras e projetos maiores podem alterar o orçamento, sempre com alinhamento prévio.</div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">O site funciona no celular?<span>+</span></button><div class="faq-answer">Sim. Os projetos são desenvolvidos para se adaptar a celulares, tablets e computadores.</div></div>
+      <div class="faq-item"><button class="faq-question" aria-expanded="false">Quanto tempo demora?<span>+</span></button><div class="faq-answer">O prazo depende do escopo, dos conteúdos e das funcionalidades. Ele será combinado antes do início.</div></div>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="section" style="padding-top:0">
- <div class="container"><div class="cta-band reveal"><div><span class="eyebrow">Seu projeto começa aqui</span><h2>Vamos construir algo <span class="gradient">extraordinário?</span></h2><p>Uma boa ideia merece um espaço digital à altura.</p></div><a class="btn btn-primary" href="#orcamento">Solicitar orçamento ↗</a></div></div>
+<section class="quote-section section" id="orcamento">
+  <div class="container">
+    <div class="quote-heading"><div class="eyebrow"><i></i> VAMOS COMEÇAR?</div><h2>SUA IDEIA MERECE<br>SAIR DO <span class="blue-text">PAPEL.</span></h2><p>Conte um pouco sobre o projeto. A WEBSPIDER entra em contato para alinhar os próximos passos.</p></div>
+    <div class="quote-layout">
+      <aside class="quote-aside"><div class="aside-spider">🕷</div><h3>FALE COM A<br>WEBSPIDER.</h3><p>Vamos entender o que você precisa e encontrar o melhor caminho para seu projeto.</p><a href="https://wa.me/5528999199658" target="_blank" rel="noopener" class="text-link">CHAMAR NO WHATSAPP ↗</a><div class="aside-code">WS / 2026</div></aside>
+      <div class="form-panel">
+        <form id="quoteForm">
+          <div class="form-grid">
+            <div class="field"><label for="nome">NOME *</label><input id="nome" name="nome" autocomplete="given-name" required maxlength="80" placeholder="Seu nome"></div>
+            <div class="field"><label for="sobrenome">SOBRENOME</label><input id="sobrenome" name="sobrenome" autocomplete="family-name" maxlength="80" placeholder="Seu sobrenome"></div>
+            <div class="field"><label for="telefone">WHATSAPP *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required maxlength="30" placeholder="(00) 00000-0000"></div>
+            <div class="field"><label for="email">E-MAIL *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="voce@email.com"></div>
+            <div class="field field-wide"><label for="tipo">TIPO DE PROJETO *</label><select id="tipo" name="tipo" required><option value="">Selecione uma opção</option><option>Site institucional</option><option>Landing page</option><option>Loja virtual</option><option>Sistema personalizado</option><option>Design de interface</option><option>Manutenção de site</option><option>Outro projeto</option></select></div>
+            <div class="field field-wide"><label for="ideia">CONTE SUA IDEIA *</label><textarea id="ideia" name="ideia" required maxlength="3000" placeholder="O que você deseja criar? Qual é o objetivo do projeto?"></textarea></div>
+            <div class="field field-wide"><label for="recursos">RECURSOS DESEJADOS</label><input id="recursos" name="recursos" maxlength="1000" placeholder="Ex.: formulário, galeria, painel, pagamentos..."></div>
+            <div class="field"><label for="investimento">INVESTIMENTO</label><select id="investimento" name="investimento"><option value="">Selecione</option><option value="50">R$ 50</option><option value="100">R$ 100</option><option value="200">R$ 200</option><option value="300">R$ 300</option><option value="400">R$ 400</option><option value="500">R$ 500</option><option value="combinar">Valor a combinar</option></select></div>
+            <div class="field"><label for="prazo">PRAZO DESEJADO</label><select id="prazo" name="prazo"><option value="">Selecione</option><option>Sem pressa</option><option>Até 30 dias</option><option>Até 15 dias</option><option>Até 7 dias</option><option>Tenho uma data específica</option></select></div>
+          </div>
+          <p class="form-note">O envio é uma solicitação de orçamento, não uma contratação ou confirmação automática.</p>
+          <button class="button form-submit" id="submitQuote" type="submit">ENVIAR SOLICITAÇÃO <span>↗</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
-<footer>
- <div class="container">
-  <div class="footer-grid">
-   <div><a class="brand" href="#inicio"><span class="brand-mark">🕷</span><span>WEBSPIDER<small>DIGITAL AGENCY</small></span></a><p>Ideias conectadas. Experiências digitais construídas com propósito.</p></div>
-   <div><h3 style="font-size:1rem;margin-bottom:14px">Navegação</h3><div class="footer-links"><a href="#servicos">Serviços</a><a href="#projetos">Portfólio</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a></div></div>
-   <div><h3 style="font-size:1rem;margin-bottom:14px">Contato</h3><div class="footer-links"><a href="#orcamento">Solicitar orçamento</a><a href="https://wa.me/5528999199658" target="_blank" rel="noopener">WhatsApp</a><a href="#faq">Perguntas frequentes</a><a href="#privacidade" id="privacyLink">Privacidade</a></div></div>
+<footer class="footer">
+  <div class="container footer-main">
+    <a class="brand" href="#inicio"><span class="brand-symbol"><svg viewBox="0 0 100 100"><path d="M36 38 15 18 8 30 28 49 13 65 24 75 42 58M64 38 85 18 92 30 72 49 87 65 76 75 58 58M38 42 25 35M62 42 75 35M38 60 28 82M62 60 72 82M50 27 66 42 62 65 50 77 38 65 34 42Z"/></svg></span><span class="brand-name">WEB<span>SPIDER</span><small>DIGITAL AGENCY</small></span></a>
+    <p>IDEIAS CONECTADAS. EXPERIÊNCIAS DIGITAIS.</p>
+    <div class="footer-links"><a href="#servicos">Serviços</a><a href="#projetos">Portfólio</a><a href="#planos">Planos</a><a href="#orcamento">Orçamento</a><a href="https://wa.me/5528999199658" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
-  <div class="copyright"><span>© <span id="year"></span> WEBSPIDER Digital Agency. Todos os direitos reservados.</span><span>Feito para conectar ideias à tecnologia. 🕷️</span></div>
- </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> WEBSPIDER Digital Agency.</span><span>DESENVOLVIDO COM PROPÓSITO <b>✦</b></span><a href="admin.html">ÁREA ADMINISTRATIVA ↗</a></div>
 </footer>
-<a class="whatsapp" href="https://wa.me/5528999199658" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">✆</a>
+<a class="whatsapp-float" href="https://wa.me/5528999199658" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">✆</a>
 <button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
-
-<script>
-/* CONFIGURAÇÃO SUPABASE: usando a chave pública (publishable/anon), nunca uma service_role no navegador. */
-const SUPABASE_URL = "https://buvlwwbdylfkhfeccgth.supabase.co";
-const SUPABASE_KEY = "sb_publishable_iPtaKnJ2W_WZuNV9BrkR5A_TCyhCgK3";
-const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-
-const menuToggle=document.getElementById("menuToggle");
-const navLinks=document.getElementById("navLinks");
-menuToggle.addEventListener("click",()=>{const opened=navLinks.classList.toggle("show");menuToggle.setAttribute("aria-expanded",String(opened));menuToggle.textContent=opened?"✕":"☰"});
-navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("show");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰"}));
-document.getElementById("year").textContent=new Date().getFullYear();
-
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-
-document.querySelectorAll(".faq-q").forEach(btn=>btn.addEventListener("click",()=>btn.parentElement.classList.toggle("open")));
-document.querySelectorAll("[data-plan]").forEach(btn=>btn.addEventListener("click",()=>{const tipo=document.getElementById("tipo");tipo.value="Outro projeto";document.getElementById("ideia").value="Tenho interesse no plano "+btn.dataset.plan+". Gostaria de receber uma proposta."; }));
-
-const backTop=document.getElementById("backTop");
-window.addEventListener("scroll",()=>{backTop.style.display=window.scrollY>500?"grid":"none"});
-backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-
-async function carregarPortfolio(){
- const grid=document.getElementById("portfolioGrid");
- if(!db){grid.innerHTML='<div class="empty-projects">Não foi possível iniciar a conexão com o portfólio.</div>';return}
- try{
-  const {data,error}=await db.from("portfolio").select("id,title,description,image_url,project_url").eq("published",true).order("created_at",{ascending:false}).limit(9);
-  if(error)throw error;
-  if(!data||!data.length){grid.innerHTML='<div class="empty-projects">Novos projetos serão apresentados aqui em breve.</div>';return}
-  grid.innerHTML=data.map(item=>{
-   const title=escapeHTML(item.title||"Projeto WEBSPIDER");
-   const desc=escapeHTML(item.description||"Conheça este projeto.");
-   const image=item.image_url?escapeAttr(item.image_url):"";
-   const img=image?`<img src="${image}" alt="${title}" loading="lazy">`:'<div style="height:190px;display:grid;place-items:center;color:#6ecbff;font-size:3rem">🕸️</div>';
-   const link=item.project_url?`<a href="${escapeAttr(item.project_url)}" target="_blank" rel="noopener">Visitar projeto ↗</a>`:"";
-   return `<article class="project">${img}<div class="project-content"><h3>${title}</h3><p>${desc}</p>${link}</div></article>`;
-  }).join("");
- }catch(err){console.error("Erro ao carregar portfólio:",err);grid.innerHTML='<div class="empty-projects">O portfólio está temporariamente indisponível. Tente novamente mais tarde.</div>'}
-}
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
-function escapeAttr(value){return escapeHTML(value)}
-
-document.getElementById("quoteForm").addEventListener("submit",async event=>{
- event.preventDefault();
- const form=event.currentTarget,button=document.getElementById("submitQuote"),status=document.getElementById("formStatus");
- const values=Object.fromEntries(new FormData(form).entries());
- const payload={
-  nome:values.nome.trim(),sobrenome:values.sobrenome.trim()||null,
-  telefone:values.telefone.trim(),email:values.email.trim(),
-  tipo:values.tipo,
-  ideia:(values.investimento==="combinar"?"[Investimento: Valor a combinar]\\n\\n":"")+values.ideia.trim(),
-  recursos:values.recursos.trim()||null,
-  investimento:values.investimento==="combinar"||!values.investimento?null:Number(values.investimento),
-  prazo:values.prazo||null,
-  status:"Pendente"
- };
- if(!db){status.textContent="Não foi possível conectar ao sistema. Tente novamente mais tarde.";status.className="form-status error";return}
- button.disabled=true;button.textContent="Enviando...";status.textContent="";status.className="form-status";
- try{
-  const {error}=await db.from("orders").insert([payload]);
-  if(error)throw error;
-  status.textContent="Solicitação enviada! A equipe WEBSPIDER poderá analisar seus dados e entrar em contato.";status.className="form-status success";form.reset();
- }catch(err){
-  console.error("Erro ao enviar orçamento:",err);
-  status.textContent="Não foi possível enviar agora. Verifique sua conexão ou entre em contato pelo WhatsApp.";status.className="form-status error";
- }finally{button.disabled=false;button.textContent="Enviar solicitação ↗"}
-});
-
-carregarPortfolio();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
