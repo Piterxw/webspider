@@ -1,476 +1,182 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050811">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050811">
 <title>WEBSPIDER | Administração</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --bg:#050811;
-  --panel:#0c1423;
-  --panel2:#101c30;
-  --blue:#168cff;
-  --cyan:#00d9ff;
-  --text:#f4f8ff;
-  --muted:#91a1b8;
-  --border:rgba(255,255,255,.09);
-  --green:#22c982;
-  --yellow:#ffc857;
-  --red:#ff5e70;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-
-.login-screen{
- min-height:100vh;display:flex;justify-content:center;align-items:center;
- padding:20px;
- background:radial-gradient(circle at 50% 20%,rgba(0,145,255,.16),transparent 40%),var(--bg)
-}
-.login-card{
- width:100%;max-width:420px;padding:35px 28px;
- border:1px solid var(--border);border-radius:20px;
- background:var(--panel);box-shadow:0 20px 70px rgba(0,0,0,.4)
-}
-.logo{text-align:center;font-size:27px;font-weight:800;letter-spacing:3px}
-.logo span,.header-logo span{color:var(--cyan)}
-.subtitle{text-align:center;color:var(--muted);font-size:12px;letter-spacing:3px;margin:8px 0 30px}
-.login-card h2{font-size:21px;margin-bottom:8px}
-.login-card p{color:var(--muted);font-size:13px;margin-bottom:23px}
-.field{margin-bottom:17px}
-.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
-.field input{
- width:100%;padding:14px;border-radius:10px;border:1px solid var(--border);
- outline:none;color:white;background:#080e19
-}
-.field input:focus{border-color:var(--blue)}
-.primary-btn{
- width:100%;padding:14px;border:0;border-radius:10px;color:white;
- font-weight:800;background:linear-gradient(100deg,#0879ed,#00bce9)
-}
-.primary-btn:disabled{opacity:.6;cursor:wait}
-.message{font-size:13px;margin-top:15px;color:var(--yellow);line-height:1.5;overflow-wrap:anywhere}
-
-header{
- padding:18px 5%;border-bottom:1px solid var(--border);
- display:flex;align-items:center;justify-content:space-between;gap:15px;
- background:rgba(5,8,17,.95);position:sticky;top:0;z-index:5
-}
-.header-logo{font-size:19px;font-weight:800;letter-spacing:2px}
-.header-actions{display:flex;gap:10px}
-.header-actions button,.header-actions a{
- text-decoration:none;color:white;background:var(--panel2);
- border:1px solid var(--border);padding:10px 14px;border-radius:9px;font-size:12px
-}
-.header-actions .logout{background:rgba(255,94,112,.12);color:#ff8491}
-main{width:92%;max-width:1200px;margin:35px auto}
-.welcome{margin-bottom:25px}
-.welcome h1{font-size:clamp(25px,5vw,35px)}
-.welcome p{color:var(--muted);margin-top:8px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:28px}
-.stat-card{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:14px}
-.stat-card span{color:var(--muted);font-size:12px}
-.stat-card strong{display:block;font-size:30px;margin-top:8px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
-.toolbar h2{font-size:19px}
-.toolbar select,.order-controls select{
- background:var(--panel);border:1px solid var(--border);color:white;border-radius:9px;padding:11px
-}
-.orders{display:grid;gap:15px}
-.order-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px}
-.order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
-.order-top h3{font-size:17px}
-.order-top small{display:block;color:var(--muted);margin-top:5px}
-.status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(255,200,87,.13);color:var(--yellow)}
-.status.andamento{background:rgba(22,140,255,.15);color:#62b4ff}
-.status.concluido{background:rgba(34,201,130,.13);color:var(--green)}
-.status.cancelado{background:rgba(255,94,112,.13);color:var(--red)}
-.order-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.info-item{min-width:0}
-.info-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
-.info-item strong{font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
-.full{grid-column:1/-1}
-.order-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:15px;border-top:1px solid var(--border)}
-.order-controls select{flex:1;min-width:150px;background:#080e19}
-.order-controls button{border:0;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700}
-.save-btn{background:var(--blue);color:white}
-.delete-btn{background:rgba(255,94,112,.13);color:#ff8491}
-.empty,.loading{padding:35px;text-align:center;background:var(--panel);border-radius:14px;color:var(--muted)}
-@media(max-width:650px){
- header{padding:15px 4%}
- .header-logo{font-size:15px}
- .header-actions{gap:5px}
- .header-actions button,.header-actions a{padding:9px;font-size:11px}
- main{width:92%;margin-top:25px}
- .stats{gap:8px}
- .stat-card{padding:13px 10px}
- .stat-card span{font-size:10px}
- .stat-card strong{font-size:23px}
- .order-info{grid-template-columns:1fr}
- .full{grid-column:auto}
-}
-</style>
-</head>
-
-<body>
-
-<section class="login-screen" id="loginScreen">
- <div class="login-card">
-  <div class="logo">WEB<span>SPIDER</span></div>
-  <div class="subtitle">PAINEL ADMINISTRATIVO</div>
-  <h2>Acesso restrito</h2>
-  <p>Entre com sua conta de administrador.</p>
-
-  <form id="loginForm">
-   <div class="field">
-    <label for="email">E-MAIL</label>
-    <input id="email" type="email" placeholder="Seu Gmail" autocomplete="username" required>
-   </div>
-   <div class="field">
-    <label for="password">SENHA</label>
-    <input id="password" type="password" placeholder="Sua senha" autocomplete="current-password" required>
-   </div>
-   <button class="primary-btn" id="loginButton" type="submit">ENTRAR NO PAINEL</button>
-  </form>
-  <div class="message" id="loginMessage" role="status"></div>
- </div>
-</section>
-
-<section id="dashboard" class="hidden">
- <header>
-  <div class="header-logo">WEB<span>SPIDER</span></div>
-  <div class="header-actions">
-   <a href="index.html">Ver site</a>
-   <button id="refreshButton">Atualizar</button>
-   <button class="logout" id="logoutButton">Sair</button>
-  </div>
- </header>
-
- <main>
-  <div class="welcome">
-   <h1>Painel administrativo 🕷️</h1>
-   <p>Gerencie os orçamentos e acompanhe os projetos dos clientes.</p>
-  </div>
-
-  <div class="stats">
-   <div class="stat-card"><span>TOTAL DE PEDIDOS</span><strong id="totalOrders">0</strong></div>
-   <div class="stat-card"><span>PENDENTES</span><strong id="pendingOrders">0</strong></div>
-   <div class="stat-card"><span>CONCLUÍDOS</span><strong id="completedOrders">0</strong></div>
-  </div>
-
-  <div class="toolbar">
-   <h2>Orçamentos recebidos</h2>
-   <select id="filterStatus">
-    <option value="Todos">Todos os pedidos</option>
-    <option value="Pendente">Pendentes</option>
-    <option value="Em andamento">Em andamento</option>
-    <option value="Concluído">Concluídos</option>
-    <option value="Cancelado">Cancelados</option>
-   </select>
-  </div>
-
-  <div id="ordersList" class="orders">
-   <div class="loading">Carregando pedidos...</div>
-  </div>
- </main>
-</section>
-
+:root{--bg:#050811;--panel:#0c1423;--panel2:#101c30;--blue:#168cff;--cyan:#00d9ff;--text:#f4f8ff;--muted:#91a1b8;--border:rgba(255,255,255,.09);--green:#22c982;--yellow:#ffc857;--red:#ff5e70}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,rgba(0,145,255,.16),transparent 40%),var(--bg)}.login-card{width:100%;max-width:420px;padding:34px 28px;border:1px solid var(--border);border-radius:20px;background:var(--panel);box-shadow:0 20px 70px #0006}.logo{text-align:center;font-size:27px;font-weight:800;letter-spacing:3px}.logo span,.brand span{color:var(--cyan)}.subtitle{text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;margin:8px 0 30px}.login-card h2{margin-bottom:8px}.login-card p{color:var(--muted);font-size:13px;margin-bottom:22px}.field{margin-bottom:14px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:9px;border:1px solid var(--border);outline:none;color:white;background:#080e19}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.primary{background:linear-gradient(100deg,#0879ed,#00bce9);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:800}.login-card .primary{width:100%;padding:14px}.message{font-size:13px;margin-top:13px;color:var(--yellow);line-height:1.5;overflow-wrap:anywhere}header{padding:15px 4%;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#050811f5;position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:800;letter-spacing:2px}.header-actions{display:flex;gap:8px}.header-actions button,.header-actions a{color:white;background:var(--panel2);border:1px solid var(--border);padding:9px 12px;border-radius:9px;font-size:12px;text-decoration:none}.header-actions .logout{color:#ff8491}main{width:94%;max-width:1250px;margin:28px auto}.welcome{margin-bottom:22px}.welcome h1{font-size:clamp(24px,5vw,34px)}.welcome p{color:var(--muted);margin-top:7px;font-size:13px}.nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;margin-bottom:20px}.nav button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--border);padding:11px 14px;border-radius:9px;font-size:12px}.nav button.active{background:#0879ed25;border-color:var(--blue);color:white}.section{display:none}.section.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:13px;min-width:0}.stat span{color:var(--muted);font-size:10px}.stat strong{display:block;font-size:clamp(19px,3vw,27px);margin-top:8px;overflow-wrap:anywhere}.green{color:var(--green)}.yellow{color:var(--yellow)}.cyan{color:var(--cyan)}.panel,.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.toolbar h2{font-size:18px}.toolbar select,.control-select{background:#080e19;color:white;border:1px solid var(--border);padding:10px;border-radius:8px}.list{display:grid;gap:13px}.item{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}.item-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.item h3{font-size:16px}.muted{color:var(--muted);font-size:12px;margin-top:5px}.status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800;background:#ffc85720;color:var(--yellow)}.status.done{background:#22c98220;color:var(--green)}.status.progress{background:#168cff25;color:#62b4ff}.status.cancel{background:#ff5e7020;color:var(--red)}.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.info small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.info strong{font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:14px;border-top:1px solid var(--border)}.actions button{border:0;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700}.save{background:var(--blue);color:white}.danger{background:#ff5e7020;color:#ff8491}.secondary{background:var(--panel2);color:white;border:1px solid var(--border)!important}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-grid .full{grid-column:1/-1}.empty,.loading{padding:30px;text-align:center;background:var(--panel);border-radius:12px;color:var(--muted)}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}.image-preview{width:100%;max-height:220px;object-fit:cover;border-radius:9px;margin:10px 0}.inline-input{width:130px;max-width:100%;background:#080e19;color:white;border:1px solid var(--border);padding:9px;border-radius:8px}.table-wrap{overflow-x:auto}.mini{font-size:11px;color:var(--muted)}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){header{padding:13px 3%}.brand{font-size:15px}.header-actions{gap:4px}.header-actions button,.header-actions a{padding:8px;font-size:10px}main{width:94%;margin-top:20px}.panel{padding:14px}.info,.form-grid{grid-template-columns:1fr}.full,.form-grid .full{grid-column:auto}.stat{padding:13px}.stat span{font-size:9px}}
+</style></head><body>
+<section class="login-screen" id="loginScreen"><div class="login-card"><div class="logo">WEB<span>SPIDER</span></div><div class="subtitle">PAINEL ADMINISTRATIVO</div><h2>Acesso restrito</h2><p>Entre com sua conta de administrador.</p><form id="loginForm"><div class="field"><label for="email">E-MAIL</label><input id="email" type="email" placeholder="Seu e-mail" autocomplete="username" required></div><div class="field"><label for="password">SENHA</label><input id="password" type="password" placeholder="Sua senha" autocomplete="current-password" required></div><button class="primary" id="loginButton">ENTRAR NO PAINEL</button></form><div class="message" id="loginMessage" role="status"></div></div></section>
+<section id="dashboard" class="hidden"><header><div class="brand">WEB<span>SPIDER</span></div><div class="header-actions"><a href="index.html">Ver site</a><button id="refreshButton">Atualizar</button><button class="logout" id="logoutButton">Sair</button></div></header><main><div class="welcome"><h1>Painel administrativo 🕷️</h1><p>Gerencie clientes, orçamentos, projetos e financeiro.</p></div>
+<nav class="nav" id="nav"><button class="active" data-tab="home">Dashboard</button><button data-tab="clients">Clientes</button><button data-tab="orders">Orçamentos</button><button data-tab="projects">Projetos</button><button data-tab="finance">Financeiro</button><button data-tab="portfolio">Portfólio</button><button data-tab="settings">Configurações</button></nav>
+<section class="section active" id="tab-home"><div class="stats"><div class="stat"><span>TOTAL DE CLIENTES</span><strong id="statClients">0</strong></div><div class="stat"><span>VALOR RECEBIDO</span><strong class="green" id="statPaid">R$ 0,00</strong></div><div class="stat"><span>TOTAL ORÇAMENTOS</span><strong id="statQuoted">R$ 0,00</strong></div><div class="stat"><span>VALOR A RECEBER</span><strong class="yellow" id="statDue">R$ 0,00</strong></div></div><div class="panel"><div class="toolbar"><h2>Resumo financeiro</h2><span class="mini">Calculado pelos valores dos orçamentos</span></div><div id="homeSummary" class="mini">Carregando...</div></div><div class="toolbar"><h2>Orçamentos recentes</h2><button class="primary" data-goto="orders">Ver orçamentos</button></div><div id="recentOrders" class="list"><div class="loading">Carregando...</div></div></section>
+<section class="section" id="tab-clients"><div class="panel"><div class="toolbar"><h2>Cadastro de clientes</h2><button class="primary" id="toggleClientForm">+ Novo cliente</button></div><form id="clientForm" class="hidden"><div class="form-grid"><div class="field"><label>NOME</label><input name="name" required></div><div class="field"><label>TELEFONE</label><input name="phone"></div><div class="field full"><label>E-MAIL</label><input name="email" type="email"></div><div class="field full"><label>OBSERVAÇÕES</label><textarea name="notes"></textarea></div></div><button class="primary">Salvar cliente</button></form><p class="note">Os clientes que enviam orçamento também são adicionados automaticamente quando os dados permitem identificá-los.</p></div><div class="toolbar"><h2>Clientes cadastrados</h2><input class="inline-input" id="clientSearch" placeholder="Buscar cliente"></div><div id="clientsList" class="list"></div></section>
+<section class="section" id="tab-orders"><div class="toolbar"><h2>Orçamentos recebidos</h2><select id="filterStatus"><option value="Todos">Todos os pedidos</option><option>Pendente</option><option>Em andamento</option><option>Concluído</option><option>Cancelado</option></select></div><div id="ordersList" class="list"><div class="loading">Carregando pedidos...</div></div></section>
+<section class="section" id="tab-projects"><div class="panel"><div class="toolbar"><h2>Novo projeto</h2></div><form id="projectForm"><div class="form-grid"><div class="field"><label>CLIENTE</label><input name="client_name" required></div><div class="field"><label>NOME DO PROJETO</label><input name="title" required></div><div class="field"><label>VALOR (R$)</label><input name="value" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>STATUS</label><select name="status"><option>Em andamento</option><option>Pendente</option><option>Concluído</option><option>Cancelado</option></select></div><div class="field full"><label>DESCRIÇÃO</label><textarea name="description"></textarea></div></div><button class="primary">Cadastrar projeto</button></form></div><div id="projectsList" class="list"></div></section>
+<section class="section" id="tab-finance"><div class="stats"><div class="stat"><span>CLIENTES</span><strong id="finClients">0</strong></div><div class="stat"><span>RECEBIDO</span><strong class="green" id="finPaid">R$ 0,00</strong></div><div class="stat"><span>CONTRATADO</span><strong id="finQuoted">R$ 0,00</strong></div><div class="stat"><span>A RECEBER</span><strong class="yellow" id="finDue">R$ 0,00</strong></div></div><div class="panel"><h2 style="margin-bottom:8px">Controle de pagamentos</h2><p class="note">Informe o valor contratado e quanto já foi recebido em cada orçamento. O sistema calcula o saldo e atualiza os totais automaticamente.</p></div><div id="financeList" class="list"></div></section>
+<section class="section" id="tab-portfolio"><div class="panel"><div class="toolbar"><h2>Adicionar ao portfólio</h2></div><form id="portfolioForm"><div class="form-grid"><div class="field"><label>TÍTULO</label><input name="title" required></div><div class="field"><label>LINK DA IMAGEM</label><input name="image_url" type="url" placeholder="https://..."></div><div class="field full"><label>DESCRIÇÃO</label><textarea name="description"></textarea></div><div class="field full"><label>LINK DO PROJETO</label><input name="project_url" type="url" placeholder="https://..."></div></div><button class="primary">Adicionar trabalho</button></form></div><div id="portfolioList" class="list"></div></section>
+<section class="section" id="tab-settings"><div class="panel"><h2>Configurações</h2><p class="note">Painel conectado ao projeto Supabase atual. O acesso administrativo continua protegido pela função is_admin().</p><div class="actions"><button class="secondary" id="checkButton">Verificar conexão</button></div><p id="connectionMessage" class="note"></p></div></section>
+</main></section>
 <script>
-const SUPABASE_URL = "https://buvlwwbdylfkhfeccgth.supabase.co";
-const SUPABASE_KEY = "sb_publishable_iPtaKnJ2W_WZuNV9BrkR5A_TCyhCgK3";
+const SUPABASE_URL="https://buvlwwbdylfkhfeccgth.supabase.co";
+const SUPABASE_KEY="sb_publishable_iPtaKnJ2W_WZuNV9BrkR5A_TCyhCgK3";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);let orders=[],clients=[],projects=[],portfolio=[];
+const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+function showLogin(){ $('dashboard').classList.add('hidden');$('loginScreen').classList.remove('hidden') }
+function showDashboard(){ $('loginScreen').classList.add('hidden');$('dashboard').classList.remove('hidden') }
+async function verifyAdmin(){const {data:{session},error}=await db.auth.getSession();if(error||!session){showLogin();return false}const {data,error:ae}=await db.rpc('is_admin');if(ae||data!==true){await db.auth.signOut();showLogin();$('loginMessage').textContent=ae?'Erro ao verificar administrador: '+ae.message:'Esta conta não tem autorização de administrador.';return false}showDashboard();return true}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginButton');b.disabled=true;b.textContent='ENTRANDO...';$('loginMessage').textContent='';try{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(await verifyAdmin())await loadAll()}catch(err){$('loginMessage').textContent='Erro: '+err.message}finally{b.disabled=false;b.textContent='ENTRAR NO PAINEL'}});
+function switchTab(tab){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='tab-'+tab));}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)switchTab(b.dataset.tab)});document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.goto)));
+async function loadOrders(){const {data,error}=await db.from('orders').select('*');if(error)throw error;orders=data||[];orders.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));}
+async function syncClients(){const {data,error}=await db.from('clients').select('*');if(error){console.warn('Clientes:',error.message);clients=[];return}clients=data||[];for(const o of orders){const name=`${o.nome||''} ${o.sobrenome||''}`.trim();if(!name)continue;const email=String(o.email||'').trim().toLowerCase(),phone=String(o.telefone||'').replace(/\D/g,'');const exists=clients.some(c=>(email&&String(c.email||'').toLowerCase()===email)||(phone&&String(c.phone||'').replace(/\D/g,'')===phone));if(!exists){const {data:created,error:insertError}=await db.from('clients').insert({name,email:o.email||null,phone:o.telefone||null}).select().single();if(!insertError&&created)clients.push(created)}}}
+async function loadProjects(){const {data,error}=await db.from('projects').select('*').order('created_at',{ascending:false});if(error)throw error;projects=data||[]}
+async function loadPortfolio(){const {data,erro}=await db.from('portfolio').select('*').order('created_at',{ascending:false});if(error)throw error;portfolio=data||[]}
+async function loadAll(){try{await loadOrders();await syncClients();await loadProjects();await loadPortfolio();renderAll()}catch(e){console.error(e);alert('Erro ao carregar dados: '+e.message)}}
+function totals(){const quoted=orders.reduce((s,o)=>s+Math.max(0,Number(o.quoted_value)||0),0);const paid=orders.reduce((s,o)=>s+Math.max(0,Number(o.paid_amount)||0),0);return{quoted,paid,due:Math.max(0,quoted-paid)}}
+function renderStats(){const t=totals();$('statClients').textContent=clients.length;$('statPaid').textContent=money(t.paid);$('statQuoted').textContent=money(t.quoted);$('statDue').textContent=money(t.due);$('finClients').textContent=clients.length;$('finPaid').textContent=money(t.paid);$('finQuoted').textContent=money(t.quoted);$('finDue').textContent=money(t.due);$('homeSummary').textContent=`${orders.length} orçamentos • ${money(t.paid)} recebidos • ${money(t.due)} a receber.`}
+function statusClass(s){return s==='Concluído'||s==='Pago'?'done':s==='Em andamento'?'progress':s==='Cancelado'?'cancel':''}
+function renderOrders(){const filter=$('filterStatus').value;const arr=orders.filter(o=>filter==='Todos'||(o.status||'Pendente')===filter);$('ordersList').innerHTML=arr.length?arr.map(o=>{const name=`${o.nome||''} ${o.sobrenome||''}`.trim()||'Cliente sem nome';const phone=String(o.telefone||'').replace(/\D/g,'');const wa=phone?'https://wa.me/'+(phone.startsWith('55')?phone:'55'+phone):'';return `<article class="item"><div class="item-top"><div><h3>${esc(name)}</h3><div class="muted">${esc(o.email||'Sem e-mail')} · ${esc(o.telefone||'Sem telefone')}</div></div><span class="status ${statusClass(o.status)}">${esc(o.status||'Pendente')}</span></div><div class="info"><div><small>TIPO DE PROJETO</small><strong>${esc(o.tipo||'Não informado')}</strong></div><div><small>VALOR CONTRATADO</small><strong>${money(o.quoted_value)}</strong></div><div><small>VALOR RECEBIDO</small><strong class="green">${money(o.paid_amount)}</strong></div><div><small>SALDO</small><strong class="yellow">${money(Math.max(0,(Number(o.quoted_value)||0)-(Number(o.paid_amount)||0)))}</strong></div><div class="full"><small>IDEIA DO CLIENTE</small><strong>${esc(o.ideia||'Não informado')}</strong></div><div class="full"><small>RECURSOS</small><strong>${esc(o.recursos||'Não informado')}</strong></div></div><div class="actions"><select class="control-select" id="order-status-${esc(o.id)}"><option ${o.status==='Pendente'?'selected':''}>Pendente</option><option ${o.status==='Em andamento'?'selected':''}>Em andamento</option><option ${o.status==='Concluído'?'selected':''}>Concluído</option><option ${o.status==='Cancelado'?'selected':''}>Cancelado</option></select><button class="save" data-act="status" data-id="${esc(o.id)}">Salvar status</button><button class="secondary" data-act="finance" data-id="${esc(o.id)}">Editar valores</button>${wa?`<button class="secondary" data-act="wa" data-url="${esc(wa)}">WhatsApp</button>`:''}<button class="danger" data-act="delete-order" data-id="${esc(o.id)}">Excluir</button></div></article>`}).join(''):'<div class="empty">Nenhum orçamento encontrado.</div>';}
+function renderFinance(){ $('financeList').innerHTML=orders.length?orders.map(o=>{const name=`${o.nome||''} ${o.sobrenome||''}`.trim()||'Cliente sem nome';const q=Number(o.quoted_value)||0,p=Number(o.paid_amount)||0;const due=Math.max(0,q-p);return `<article class="item"><div class="item-top"><div><h3>${esc(name)}</h3><div class="muted">${esc(o.tipo||'Orçamento')}</div></div><span class="status ${due===0&&q>0?'done':p>0?'progress':''}">${q>0?(due===0?'Pago':p>0?'Parcial':'Pendente'):'Defina o valor'}</span></div><div class="info"><div><small>CONTRATADO</small><strong>${money(q)}</strong></div><div><small>RECEBIDO</small><strong class="green">${money(p)}</strong></div><div><small>FALTA RECEBER</small><strong class="yellow">${money(due)}</strong></div></div><div class="actions"><button class="save" data-act="finance" data-id="${esc(o.id)}">Registrar / editar pagamento</button></div></article>`}).join(''):'<div class="empty">Nenhum orçamento disponível para o financeiro.</div>'}
+async function editFinance(id){
+  const o=orders.find(x=>String(x.id)===String(id));
+  if(!o)return;
 
-const supabaseClient = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+  const atualQuote=Number(o.quoted_value)||0;
+  const atualPaid=Number(o.paid_amount)||0;
 
-const loginScreen = document.getElementById("loginScreen");
-const dashboard = document.getElementById("dashboard");
-const loginMessage = document.getElementById("loginMessage");
-const ordersList = document.getElementById("ordersList");
+  const quote=prompt('Valor total contratado (R$):',String(atualQuote).replace('.',','));
+  if(quote===null)return;
 
-let pedidos = [];
+  const paid=prompt('Valor já recebido (R$):',String(atualPaid).replace('.',','));
+  if(paid===null)return;
 
-function mostrarPainel(){
- loginScreen.classList.add("hidden");
- dashboard.classList.remove("hidden");
-}
+  const q=Number(quote.replace(',','.'));
+  const p=Number(paid.replace(',','.'));
 
-function mostrarLogin(){
- dashboard.classList.add("hidden");
- loginScreen.classList.remove("hidden");
-}
+  if(!Number.isFinite(q)||!Number.isFinite(p)||q<0||p<0){
+    alert('Digite valores válidos.');
+    return;
+  }
 
-function escapar(valor){
- return String(valor ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- })[c]);
-}
+  if(p>q){
+    alert('O valor recebido não pode ser maior que o valor contratado.');
+    return;
+  }
 
-function classeStatus(status){
- if(status === "Concluído") return "concluido";
- if(status === "Em andamento") return "andamento";
- if(status === "Cancelado") return "cancelado";
- return "";
-}
+  const paymentStatus=q===0?'Pendente':p===0?'Pendente':p===q?'Pago':'Parcial';
 
-async function verificarAdministrador(){
- const {data:{session},error} = await supabaseClient.auth.getSession();
-
- if(error || !session){
-  mostrarLogin();
-  return false;
- }
-
- const {data,error:adminError} = await supabaseClient.rpc("is_admin");
-
- if(adminError){
-  console.error("Erro ao verificar administrador:",adminError);
-  loginMessage.textContent = "Erro ao verificar administrador: " + adminError.message;
-  await supabaseClient.auth.signOut();
-  mostrarLogin();
-  return false;
- }
-
- if(data !== true){
-  await supabaseClient.auth.signOut();
-  mostrarLogin();
-  loginMessage.textContent = "Esta conta não tem autorização de administrador.";
-  return false;
- }
-
- mostrarPainel();
- return true;
-}
-
-document.getElementById("loginForm").addEventListener("submit",async event=>{
- event.preventDefault();
-
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const button = document.getElementById("loginButton");
-
- button.disabled = true;
- button.textContent = "ENTRANDO...";
- loginMessage.textContent = "";
-
- try{
-  const {error} = await supabaseClient.auth.signInWithPassword({
-   email,
-   password
-  });
+  const {error}=await db.from('orders').update({
+    quoted_value:q,
+    paid_amount:p,
+    payment_status:paymentStatus
+  }).eq('id',id);
 
   if(error){
-   console.error("Erro de login Supabase:",error);
-   loginMessage.textContent = "Erro: " + error.message;
-   return;
+    alert('Erro ao salvar valores: '+error.message);
+    return;
   }
 
-  const autorizado = await verificarAdministrador();
+  await loadOrders();
+  renderFinance();
+  renderOrders();
+  updateDashboard();
+  alert('Valores atualizados com sucesso!');
+}
 
-  if(autorizado){
-   await carregarPedidos();
+async function changeOrderStatus(id){
+  const select=$('order-status-'+id);
+  if(!select)return;
+
+  const {error}=await db.from('orders')
+    .update({status:select.value})
+    .eq('id',id);
+
+  if(error){
+    alert('Erro ao atualizar status: '+error.message);
+    return;
   }
- }catch(error){
-  console.error(error);
-  loginMessage.textContent = "Erro inesperado: " + error.message;
- }finally{
-  button.disabled = false;
-  button.textContent = "ENTRAR NO PAINEL";
- }
+
+  await loadOrders();
+  renderOrders();
+  renderFinance();
+  updateDashboard();
+}
+
+async function deleteOrder(id){
+  if(!confirm('Tem certeza que deseja excluir este orçamento?'))return;
+
+  const {error}=await db.from('orders').delete().eq('id',id);
+
+  if(error){
+    alert('Erro ao excluir: '+error.message);
+    return;
+  }
+
+  await loadOrders();
+  renderOrders();
+  renderFinance();
+  updateDashboard();
+}
+
+$('ordersList').addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-act]');
+  if(!btn)return;
+
+  const id=btn.dataset.id;
+  const action=btn.dataset.act;
+
+  if(action==='status')await changeOrderStatus(id);
+  if(action==='finance')await editFinance(id);
+  if(action==='delete-order')await deleteOrder(id);
+  if(action==='wa')window.open(btn.dataset.url,'_blank');
 });
 
-async function carregarPedidos(){
- ordersList.innerHTML = '<div class="loading">Carregando pedidos...</div>';
-
- const {data,error} = await supabaseClient
-  .from("orders")
-  .select("*");
-
- if(error){
-  console.error("Erro ao carregar pedidos:",error);
-  ordersList.innerHTML =
-   '<div class="empty">Erro ao carregar pedidos: '+escapar(error.message)+'</div>';
-  return;
- }
-
- pedidos = data || [];
-
- pedidos.sort((a,b)=>
-  new Date(b.created_at || 0) - new Date(a.created_at || 0)
- );
-
- atualizarResumo();
- mostrarPedidos();
-}
-
-function atualizarResumo(){
- document.getElementById("totalOrders").textContent = pedidos.length;
- document.getElementById("pendingOrders").textContent =
-  pedidos.filter(p=>p.status==="Pendente").length;
- document.getElementById("completedOrders").textContent =
-  pedidos.filter(p=>p.status==="Concluído").length;
-}
-
-function mostrarPedidos(){
- const filtro = document.getElementById("filterStatus").value;
- const lista = pedidos.filter(p=>filtro==="Todos" || p.status===filtro);
-
- if(!lista.length){
-  ordersList.innerHTML = '<div class="empty">Nenhum orçamento encontrado.</div>';
-  return;
- }
-
- ordersList.innerHTML = lista.map(pedido=>{
-  const nome = `${pedido.nome || ""} ${pedido.sobrenome || ""}`.trim();
-  const data = pedido.created_at
-   ? new Date(pedido.created_at).toLocaleString("pt-BR")
-   : "Data não informada";
-
-  const telefone = String(pedido.telefone || "").replace(/\D/g,"");
-  const telefoneWhatsApp = telefone.startsWith("55") ? telefone : "55"+telefone;
-  const linkWhatsApp = telefone ? "https://wa.me/"+telefoneWhatsApp : "";
-
-  return `
-   <article class="order-card">
-    <div class="order-top">
-     <div>
-      <h3>${escapar(nome || "Cliente sem nome")}</h3>
-      <small>Recebido em: ${escapar(data)}</small>
-     </div>
-     <span class="status ${classeStatus(pedido.status)}">${escapar(pedido.status || "Pendente")}</span>
-    </div>
-
-    <div class="order-info">
-     <div class="info-item">
-      <small>TELEFONE</small>
-      <strong>${escapar(pedido.telefone || "Não informado")}</strong>
-     </div>
-     <div class="info-item">
-      <small>E-MAIL</small>
-      <strong>${escapar(pedido.email || "Não informado")}</strong>
-     </div>
-     <div class="info-item">
-      <small>TIPO DE PROJETO</small>
-      <strong>${escapar(pedido.tipo || "Não informado")}</strong>
-     </div>
-     <div class="info-item">
-      <small>INVESTIMENTO</small>
-      <strong>${pedido.investimento != null
-       ? "R$ "+Number(pedido.investimento).toLocaleString("pt-BR")
-       : "Não informado"}</strong>
-     </div>
-     <div class="info-item">
-      <small>PRAZO</small>
-      <strong>${escapar(pedido.prazo || "Não informado")}</strong>
-     </div>
-     <div class="info-item full">
-      <small>IDEIA DO CLIENTE</small>
-      <strong>${escapar(pedido.ideia || "Não informado")}</strong>
-     </div>
-     <div class="info-item full">
-      <small>RECURSOS DESEJADOS</small>
-      <strong>${escapar(pedido.recursos || "Não informado")}</strong>
-     </div>
-    </div>
-
-    <div class="order-controls">
-     <select id="status-${escapar(pedido.id)}">
-      <option value="Pendente" ${pedido.status==="Pendente"?"selected":""}>Pendente</option>
-      <option value="Em andamento" ${pedido.status==="Em andamento"?"selected":""}>Em andamento</option>
-      <option value="Concluído" ${pedido.status==="Concluído"?"selected":""}>Concluído</option>
-      <option value="Cancelado" ${pedido.status==="Cancelado"?"selected":""}>Cancelado</option>
-     </select>
-
-     <button class="save-btn" data-action="save" data-id="${escapar(pedido.id)}">Salvar status</button>
-
-     ${linkWhatsApp ? `<button class="save-btn" data-action="whatsapp" data-phone="${escapar(linkWhatsApp)}">WhatsApp</button>` : ""}
-
-     <button class="delete-btn" data-action="delete" data-id="${escapar(pedido.id)}">Excluir</button>
-    </div>
-   </article>
-  `;
- }).join("");
-}
-
-async function salvarStatus(id){
- const select = document.getElementById("status-"+id);
- if(!select) return;
-
- const {error} = await supabaseClient
-  .from("orders")
-  .update({status:select.value})
-  .eq("id",id);
-
- if(error){
-  alert("Erro ao atualizar: "+error.message);
-  console.error(error);
-  return;
- }
-
- alert("Status atualizado!");
- await carregarPedidos();
-}
-
-async function excluirPedido(id){
- if(!confirm("Deseja realmente excluir este orçamento?")) return;
-
- const {error} = await supabaseClient
-  .from("orders")
-  .delete()
-  .eq("id",id);
-
- if(error){
-  alert("Erro ao excluir: "+error.message);
-  console.error(error);
-  return;
- }
-
- alert("Orçamento excluído.");
- await carregarPedidos();
-}
-
-ordersList.addEventListener("click",async event=>{
- const button = event.target.closest("button[data-action]");
- if(!button) return;
-
- const action = button.dataset.action;
- const id = button.dataset.id;
-
- if(action==="save") await salvarStatus(id);
- if(action==="delete") await excluirPedido(id);
-
- if(action==="whatsapp"){
-  window.open(button.dataset.phone,"_blank","noopener");
- }
+$('financeList').addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-act="finance"]');
+  if(btn)await editFinance(btn.dataset.id);
 });
 
-document.getElementById("filterStatus").addEventListener("change",mostrarPedidos);
-document.getElementById("refreshButton").addEventListener("click",carregarPedidos);
+$('filterStatus').addEventListener('change',renderOrders);
 
-document.getElementById("logoutButton").addEventListener("click",async()=>{
- await supabaseClient.auth.signOut();
- mostrarLogin();
-});
+async function loadOrders(){
+  const {data,error}=await db.from('orders')
+    .select('*')
+    .order('created_at',{ascending:false});
 
-(async function iniciar(){
- const autorizado = await verificarAdministrador();
- if(autorizado) await carregarPedidos();
-})();
-</script>
-</body>
-     </html>
-  
+  if(error){
+    console.error(error);
+    alert('Erro ao carregar orçamentos: '+error.message);
+    return;
+  }
+
+  orders=data||[];
+}
+
+function updateDashboard(){
+  const total=orders.length;
+  const contratado=orders.reduce((s,o)=>s+(Number(o.quoted_value)||0),0);
+  const recebido=orders.reduce((s,o)=>s+(Number(o.paid_amount)||0),0);
+  const pendente=Math.max(0,contratado-recebido);
+
+  if($('totalOrders'))$('totalOrders').textContent=total;
+  if($('totalContracted'))$('totalContracted').textContent=money(contratado);
+  if($('totalReceived'))$('totalReceived').textContent=money(recebido);
+  if($('totalPending'))$('totalPending').textContent=money(pendente);
+}
+
+async function refreshOrders(){
+  await loadOrders();
+  renderOrders();
+  renderFinance();
+  updateDashboard();
+}
+
+$('refreshOrders')?.addEventListener('click',refreshOrders);
+
+refreshOrders();
