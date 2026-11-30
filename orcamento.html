@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050811">
+<meta name="description" content="WEBSPIDER Digital Agency. Criação de sites, landing pages, lojas virtuais e soluções digitais personalizadas.">
+<title>WEBSPIDER | Digital Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050811;--bg2:#080e1b;--panel:#0b1424;--panel2:#0e1a2d;--blue:#168bff;--cyan:#35d7ff;--text:#f4f8ff;--muted:#9aabc2;--line:rgba(104,164,230,.17);--glow:0 0 35px rgba(22,139,255,.2);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 80% 5%,rgba(0,113,255,.13),transparent 28%),radial-gradient(circle at 10% 40%,rgba(0,203,255,.06),transparent 28%),linear-gradient(180deg,#050811,#070d18 55%,#050811)}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.container{width:min(1160px,calc(100% - 40px));margin:auto}.section{padding:100px 0}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.08;margin:0}h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.04em;margin:14px 0}p{color:var(--muted)}.section-intro{max-width:650px;margin-bottom:42px}.section-intro p{font-size:1.02rem}.gradient{background:linear-gradient(100deg,#fff 5%,#76c9ff 48%,#28d9ff);-webkit-background-clip:text;background-clip:text;color:transparent}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:12px;border:1px solid transparent;font-weight:800;cursor:pointer;transition:.25s}.btn-primary{background:linear-gradient(110deg,#0878ed,#13bde9);color:white;box-shadow:0 10px 30px rgba(0,130,255,.2)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 35px rgba(0,160,255,.32)}.btn-outline{border-color:rgba(85,174,255,.35);background:rgba(12,29,51,.55);color:#dff4ff}.btn-outline:hover{border-color:var(--cyan);background:rgba(22,139,255,.12)}.site-header{position:fixed;z-index:50;top:0;left:0;right:0;background:rgba(5,8,17,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:800;letter-spacing:.08em}.brand-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#0b83ff,#071c36);border:1px solid rgba(72,190,255,.5);box-shadow:var(--glow);font-size:21px}.brand small{display:block;color:#83a5c9;font-size:.57rem;letter-spacing:.25em;margin-top:-3px}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:.86rem;color:#b8c8dc;transition:.2s}.nav-links a:hover{color:var(--cyan)}.nav-cta{padding:10px 15px;font-size:.82rem}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:1.2rem}
+.hero{min-height:760px;padding:150px 0 90px;display:flex;align-items:center;position:relative;isolation:isolate}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px}.hero h1{font-size:clamp(3rem,6.6vw,5.6rem);letter-spacing:-.065em;margin:20px 0}.hero-copy{max-width:620px;font-size:1.08rem}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}.hero-note{display:flex;align-items:center;gap:10px;color:#8da4bf;font-size:.82rem}.status-dot{width:8px;height:8px;border-radius:50%;background:#30d99a;box-shadow:0 0 12px #30d99a}.hero-art{min-height:430px;position:relative;display:grid;place-items:center}.orb{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(40,177,255,.22);background:radial-gradient(circle,rgba(0,123,255,.17),rgba(5,14,29,.1) 55%,transparent 70%);box-shadow:inset 0 0 70px rgba(0,128,255,.08),0 0 90px rgba(0,105,255,.12);position:relative;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:12%;border:1px solid rgba(58,192,255,.3);border-radius:50%;transform:rotateX(68deg) rotateZ(25deg)}.orb:after{inset:3%;transform:rotateY(68deg) rotateZ(-30deg);border-color:rgba(34,126,255,.4)}.spider{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(7rem,17vw,12rem);filter:drop-shadow(0 0 24px rgba(30,165,255,.8));animation:float 5s ease-in-out infinite reverse}.orbit-label{position:absolute;padding:10px 14px;border:1px solid var(--line);background:rgba(8,20,37,.8);border-radius:12px;color:#c7e8ff;font-size:.75rem;box-shadow:var(--glow)}.label-one{top:14%;left:0}.label-two{right:-2%;top:34%}.label-three{bottom:13%;left:10%}@keyframes float{50%{transform:translateY(-13px)}}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:45px;max-width:570px}.stat{padding:15px;border-left:2px solid var(--blue);background:linear-gradient(90deg,rgba(17,91,161,.13),transparent)}.stat strong{display:block;font:700 1.25rem "Space Grotesk";color:#eaf7ff}.stat span{font-size:.76rem;color:#8fa5bf}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(14,28,49,.9),rgba(7,14,26,.85));transition:.25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-5px);border-color:rgba(45,177,255,.5);box-shadow:var(--glow)}.card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(18,133,255,.13);border:1px solid rgba(58,173,255,.24);font-size:1.35rem;margin-bottom:20px}.card h3{font-size:1.18rem;margin-bottom:10px}.card p{font-size:.91rem;margin:0}.service-tag{display:inline-block;color:#80d9ff;font-size:.72rem;margin-top:17px}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.about-panel{min-height:340px;border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(0,132,255,.22),transparent 48%),linear-gradient(145deg,#0c1d33,#070c17);display:grid;place-items:center;position:relative;overflow:hidden}.about-panel .big-spider{font-size:9rem;filter:drop-shadow(0 0 24px #087dff)}.about-panel:after{content:"WEBSPIDER DIGITAL";position:absolute;bottom:22px;letter-spacing:.28em;font-size:.7rem;color:#8bbce7}.check-list{list-style:none;padding:0;margin:25px 0}.check-list li{padding:9px 0;color:#c1d2e5}.check-list li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;counter-reset:step}.step{padding:23px;border:1px solid var(--line);border-radius:17px;background:rgba(10,21,38,.7);counter-increment:step}.step:before{content:"0" counter(step);display:block;font:700 1.7rem "Space Grotesk";color:var(--cyan);margin-bottom:15px}.step h3{font-size:1.05rem}.step p{font-size:.88rem;margin-bottom:0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.plan{padding:27px;border-radius:21px;border:1px solid var(--line);background:linear-gradient(150deg,#0d1a2d,#080e19)}.plan.featured{border-color:#168bff;box-shadow:0 0 35px rgba(22,139,255,.13);transform:translateY(-8px)}.plan .plan-label{color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.plan h3{font-size:1.5rem;margin:12px 0}.plan .price{font:700 1.35rem "Space Grotesk";margin:17px 0;color:#eaf7ff}.plan ul{padding-left:18px;color:var(--muted);font-size:.9rem;min-height:130px}.plan li{margin:8px 0}.plan .btn{width:100%;margin-top:12px}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b1525}.project img{width:100%;height:190px;object-fit:cover;background:#101f34}.project-content{padding:18px}.project-content h3{font-size:1.1rem}.project-content p{font-size:.87rem}.project-content a{color:var(--cyan);font-size:.85rem;font-weight:700}.empty-projects{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed rgba(90,170,230,.3);border-radius:18px;color:var(--muted)}
+.testimonial-empty{padding:25px;border:1px dashed rgba(90,170,230,.3);border-radius:18px;color:var(--muted);text-align:center}
+.faq-list{max-width:850px}.faq-item{border-bottom:1px solid var(--line)}.faq-q{width:100%;text-align:left;background:none;border:0;color:#eaf4ff;padding:21px 4px;display:flex;justify-content:space-between;gap:20px;font-weight:700;cursor:pointer}.faq-a{display:none;padding:0 4px 20px;color:var(--muted)}.faq-item.open .faq-a{display:block}.faq-item.open .faq-q span{transform:rotate(45deg)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:start}.contact-info,.form-box{padding:27px;border:1px solid var(--line);border-radius:21px;background:rgba(10,21,38,.8)}.contact-line{padding:15px 0;border-bottom:1px solid var(--line);color:#c6d7e9}.contact-line:last-child{border:0}.contact-line small{display:block;color:#8198b4;font-size:.73rem;text-transform:uppercase;letter-spacing:.1em}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.82rem;color:#c7d8ea;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#07101e;border:1px solid rgba(111,163,216,.22);border-radius:10px;padding:13px;color:#f4f8ff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,215,255,.08)}.field textarea{min-height:115px;resize:vertical}.field option{background:#07101e;color:#f4f8ff}.field select{cursor:pointer}.field select:hover{border-color:rgba(53,215,255,.55)}.form-note{font-size:.77rem;color:#8298b2}.form-status{font-size:.88rem;margin:12px 0 0;min-height:22px}.form-status.error{color:#ff9292}.form-status.success{color:#67e4b0}.form-submit{width:100%;margin-top:15px}
+.cta-band{padding:38px;border:1px solid rgba(39,157,255,.3);border-radius:24px;background:radial-gradient(circle at 85% 20%,rgba(0,149,255,.2),transparent 35%),linear-gradient(110deg,#0c1b30,#09111e);display:flex;justify-content:space-between;align-items:center;gap:25px}.cta-band h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:0}.cta-band p{margin-bottom:0}
+footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#040710}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.footer-links{display:grid;gap:9px;color:#91a6bf;font-size:.88rem}.footer-links a:hover{color:var(--cyan)}.copyright{border-top:1px solid var(--line);margin-top:35px;padding-top:20px;color:#70849d;font-size:.78rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.whatsapp{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#16c978;color:#fff;font-size:1.5rem;box-shadow:0 8px 25px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);transition:.2s}.whatsapp:hover{transform:translateY(-4px)}.back-top{position:fixed;right:25px;bottom:88px;width:42px;height:42px;border-radius:12px;background:#10243b;color:#bdeaff;border:1px solid var(--line);display:none;place-items:center;z-index:35;cursor:pointer}
+.reveal{opacity:0;transform:translateY(20px);transition:.65s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.nav-links{gap:14px}.nav-links a{font-size:.78rem}.hero-grid{grid-template-columns:1fr}.hero{padding-top:130px}.hero-art{min-height:340px}.about-grid,.contact-grid{grid-template-columns:1fr}.cards,.project-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.container{width:min(100% - 30px,1160px)}.section{padding:75px 0}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 22px 22px;background:#07101e;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav-links.show{display:flex}.nav-links a{padding:8px 0;font-size:.95rem}.nav-cta{width:100%}.hero{min-height:auto;padding:125px 0 65px}.hero h1{font-size:clamp(2.8rem,14vw,4.2rem)}.hero-art{min-height:290px}.orb{width:270px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:1rem}.stat span{font-size:.66rem}.cards,.project-grid,.steps{grid-template-columns:1fr}.plans{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,82%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 22px}.plans .plan{scroll-snap-align:start}.plans::-webkit-scrollbar{height:6px}.plans::-webkit-scrollbar-thumb{background:#168bff;border-radius:20px}.plan.featured{transform:none}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cta-band{padding:25px;align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.about-panel{min-height:260px}.about-panel .big-spider{font-size:7rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Navegação lateral: bolinha + nome sempre visível */
+.dot-nav{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+.dot-nav a{display:flex;align-items:center;gap:9px;padding:5px 10px 5px 7px;border:1px solid rgba(53,215,255,.2);border-radius:999px;background:rgba(5,14,27,.88);backdrop-filter:blur(10px);color:#cceaff;font-size:.72rem;font-weight:700;box-shadow:0 5px 18px rgba(0,0,0,.22);transition:.2s}
+.dot-nav a:before{content:"";width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#29435f;border:1px solid #63caff}
+.dot-nav a:hover,.dot-nav a.active{border-color:#35d7ff;color:#fff;box-shadow:0 0 16px rgba(53,215,255,.25);transform:translateX(-3px)}
+.dot-nav a:hover:before,.dot-nav a.active:before{background:#35d7ff;box-shadow:0 0 12px #35d7ff}
+.dot-nav a span{display:inline;white-space:nowrap}
+.nav-cta{padding:12px 18px!important;border-radius:13px!important;font-size:.78rem!important;letter-spacing:.035em;box-shadow:0 0 0 1px rgba(53,215,255,.3),0 0 22px rgba(0,132,255,.45),0 8px 25px rgba(0,110,255,.25)!important;animation:ctaPulse 2.8s ease-in-out infinite}
+.hero-quote{padding:16px 23px;font-size:.94rem;letter-spacing:.04em;box-shadow:0 0 0 1px rgba(53,215,255,.35),0 0 30px rgba(0,132,255,.45)!important}
+@keyframes ctaPulse{50%{box-shadow:0 0 0 1px rgba(53,215,255,.55),0 0 30px rgba(0,132,255,.62),0 8px 28px rgba(0,110,255,.35)!important}}
+@media(max-width:680px){.dot-nav{right:5px;gap:6px}.dot-nav a{padding:4px 7px 4px 5px;font-size:.61rem;gap:6px}.dot-nav a:before{width:7px;height:7px;flex-basis:7px}.nav-links{max-height:calc(100vh - 76px);overflow:auto}.nav-cta{margin-top:8px;text-align:center}.plans{grid-auto-columns:minmax(245px,84%)}}
+@media(max-width:900px){.dot-nav{right:8px}}
+
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body>
+<header class="site-header"><div class="container nav"><a class="brand" href="index.html"><span class="brand-mark">🕷</span><span>WEBSPIDER<small>DIGITAL AGENCY</small></span></a><a class="btn btn-outline" href="index.html">← Voltar ao site</a></div></header>
+<main style="padding-top:100px;min-height:80vh">
+<section class="section" id="orcamento">
+ <div class="container">
+  <div class="section-intro reveal"><span class="eyebrow">Vamos tirar sua ideia do papel</span><h2>Conte para nós sobre seu <span class="gradient">próximo projeto.</span></h2><p>Preencha os campos abaixo. Quanto mais detalhes você compartilhar, melhor será a análise inicial.</p></div>
+  <div class="contact-grid">
+   <aside class="contact-info reveal"><h3>Fale com a WEBSPIDER</h3><p>Escolha o canal que preferir ou envie sua solicitação pelo formulário.</p>
+    <div class="contact-line"><small>WhatsApp</small><a href="https://wa.me/5528999199658" target="_blank" rel="noopener">Conversar pelo WhatsApp ↗</a></div>
+    <div class="contact-line"><small>Atendimento</small><span>Mediante disponibilidade e alinhamento prévio</span></div>
+    <div class="contact-line"><small>Solicitações</small><span>Os pedidos enviados passam por análise antes da confirmação.</span></div>
+    <div class="contact-line"><small>Redes sociais</small><div class="social-links">
+     <a href="https://www.tiktok.com/@xzuke6" target="_blank" rel="noopener noreferrer">TikTok @xzuke6 ↗</a>
+     <a href="https://www.instagram.com/spiderzin7x_?hvrq=dWY2djM2aXdkMzZ3" target="_blank" rel="noopener noreferrer">Instagram @spiderzin7x ↗</a>
+    </div></div>
+   </aside>
+   <div class="form-box reveal">
+    <form id="quoteForm">
+     <div class="form-grid">
+      <div class="field"><label for="nome">Nome *</label><input id="nome" name="nome" autocomplete="given-name" required maxlength="80" placeholder="Seu nome"></div>
+      <div class="field"><label for="sobrenome">Sobrenome</label><input id="sobrenome" name="sobrenome" autocomplete="family-name" maxlength="80" placeholder="Seu sobrenome"></div>
+      <div class="field"><label for="telefone">WhatsApp *</label><input id="telefone" name="telefone" type="tel" autocomplete="tel" required maxlength="30" placeholder="(00) 00000-0000"></div>
+      <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="voce@email.com"></div>
+      <div class="field full"><label for="tipo">Tipo de projeto *</label><select id="tipo" name="tipo" required><option value="">Selecione uma opção</option><option>Site institucional</option><option>Landing page</option><option>Loja virtual</option><option>Sistema personalizado</option><option>Design de interface</option><option>Manutenção de site</option><option>Outro projeto</option></select></div>
+      <div class="field full"><label for="ideia">Conte sua ideia *</label><textarea id="ideia" name="ideia" required maxlength="3000" placeholder="O que você deseja criar? Qual é o objetivo do projeto?"></textarea></div>
+      <div class="field full"><label for="recursos">Recursos desejados</label><input id="recursos" name="recursos" maxlength="1000" placeholder="Ex.: formulário, galeria, painel, pagamentos..."></div>
+      <div class="field"><label for="investimento">Faixa de investimento</label><select id="investimento" name="investimento"><option value="">Selecione</option><option value="50">R$ 50</option><option value="100">R$ 100</option><option value="200">R$ 200</option><option value="300">R$ 300</option><option value="400">R$ 400</option><option value="500">R$ 500</option><option value="combinar">Valor a combinar</option></select></div>
+      <div class="field"><label for="prazo">Prazo desejado</label><select id="prazo" name="prazo"><option value="">Selecione</option><option>Sem pressa</option><option>Até 30 dias</option><option>Até 15 dias</option><option>Até 7 dias</option><option>Tenho uma data específica</option></select></div>
+     </div>
+     <p class="form-note">Ao enviar, você concorda que os dados sejam usados para responder à sua solicitação. O envio não representa contratação nem confirmação de prazo ou valor.</p>
+     <button class="btn btn-primary form-submit" id="submitQuote" type="submit">Enviar solicitação ↗</button>
+     <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="container"><div class="copyright"><span>© <span id="year"></span> WEBSPIDER Digital Agency.</span><a href="index.html">Voltar à página inicial</a></div></div></footer>
+<a class="whatsapp" href="https://wa.me/5528999199658" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">✆</a>
+<script>
+/* WEBSPIDER | JavaScript do site público
+   A chave abaixo é pública (publishable). Nunca coloque service_role no navegador. */
+const SUPABASE_URL = "https://buvlwwbdylfkhfeccgth.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iPtaKnJ2W_WZuNV9BrkR5A_TCyhCgK3";
+const WHATSAPP_NUMBER = "5528999199658";
+const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (id) => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
+function escapeAttr(value) { return escapeHTML(value); }
+
+// Ano do rodapé.
+if ($("year")) $("year").textContent = new Date().getFullYear();
+
+// Menu superior para telas pequenas.
+const menuToggle = $("menuToggle");
+const navLinks = $("navLinks");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("show");
+    menuToggle.setAttribute("aria-expanded", String(opened));
+    menuToggle.textContent = opened ? "✕" : "☰";
+  });
+  navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  }));
+}
+
+// Bolinhas laterais: navegação e indicação da seção atual.
+const sectionIds = ["inicio","servicos","projetos","sobre","processo","planos","avaliacoes","faq","orcamento"];
+const sectionNames = ["Início","Serviços","Portfólio","Quem somos","Como funciona","Planos","Avaliações","Dúvidas","Orçamento"];
+const dotNav = $("dotNav");
+if (dotNav) {
+  dotNav.innerHTML = sectionIds.map((id, i) =>
+    `<a class="nav-dot${i === 0 ? " active" : ""}" href="#${id}" aria-label="Ir para ${sectionNames[i]}" title="${sectionNames[i]}"><span>${sectionNames[i]}</span></a>`
+  ).join("");
+}
+const dots = [...document.querySelectorAll(".nav-dot")];
+const sections = sectionIds.map(id => $(id)).filter(Boolean);
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) dots.forEach(dot =>
+        dot.classList.toggle("active", dot.getAttribute("href") === "#" + entry.target.id)
+      );
+    });
+  }, { rootMargin: "-38% 0px -48% 0px", threshold: 0 });
+  sections.forEach(section => navObserver.observe(section));
+}
+
+// Animações de entrada.
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+}
+
+// FAQ abre e fecha.
+document.querySelectorAll(".faq-q").forEach(button => button.addEventListener("click", () => {
+  button.parentElement.classList.toggle("open");
+}));
+
+// Preenche o plano selecionado na página inicial.
+const planoEscolhido = new URLSearchParams(location.search).get("plano");
+if (planoEscolhido && $("ideia")) {
+  $("tipo").value = "Outro projeto";
+  $("ideia").value = `Tenho interesse no plano ${planoEscolhido}. Gostaria de receber uma proposta.`;
+}
+
+// Botão voltar ao topo.
+const backTop = $("backTop");
+if (backTop) {
+  window.addEventListener("scroll", () => {
+    backTop.style.display = window.scrollY > 500 ? "grid" : "none";
+  }, { passive: true });
+  backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
+// Portfólio: exibe somente itens publicados no painel administrativo.
+async function carregarPortfolio() {
+  const grid = $("portfolioGrid");
+  if (!grid) return;
+  if (!db) {
+    grid.innerHTML = '<div class="empty-projects">Não foi possível iniciar a conexão com o portfólio.</div>';
+    return;
+  }
+  try {
+    const { data, error } = await db.from("portfolio")
+      .select("id,title,description,image_url,project_url")
+      .eq("published", true).order("created_at", { ascending: false }).limit(9);
+    if (error) throw error;
+    if (!data?.length) {
+      grid.innerHTML = '<div class="empty-projects">Novos projetos serão apresentados aqui em breve.</div>';
+      return;
+    }
+    grid.innerHTML = data.map(item => {
+      const title = escapeHTML(item.title || "Projeto WEBSPIDER");
+      const desc = escapeHTML(item.description || "Conheça este projeto.");
+      const image = item.image_url ? escapeAttr(item.image_url) : "";
+      const img = image
+        ? `<img src="${image}" alt="${title}" loading="lazy">`
+        : '<div style="height:190px;display:grid;place-items:center;color:#6ecbff;font-size:3rem">🕸️</div>';
+      const link = item.project_url
+        ? `<a href="${escapeAttr(item.project_url)}" target="_blank" rel="noopener noreferrer">Visitar projeto ↗</a>` : "";
+      return `<article class="project">${img}<div class="project-content"><h3>${title}</h3><p>${desc}</p>${link}</div></article>`;
+    }).join("");
+  } catch (error) {
+    console.error("Erro ao carregar portfólio:", error);
+    grid.innerHTML = '<div class="empty-projects">O portfólio está temporariamente indisponível.</div>';
+  }
+}
+
+// Formulário de orçamento: mantém os campos e colunas da tabela orders existente.
+const quoteForm = $("quoteForm");
+if (quoteForm) quoteForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = $("submitQuote");
+  const status = $("formStatus");
+  if (!db) {
+    status.textContent = "Não foi possível conectar ao sistema. Tente novamente mais tarde.";
+    status.className = "form-status error";
+    return;
+  }
+  const values = Object.fromEntries(new FormData(form).entries());
+  const payload = {
+    nome: values.nome.trim(),
+    sobrenome: values.sobrenome.trim() || null,
+    telefone: values.telefone.trim(),
+    email: values.email.trim(),
+    tipo: values.tipo,
+    ideia: (values.investimento === "combinar" ? "[Investimento: Valor a combinar]\n\n" : "") + values.ideia.trim(),
+    recursos: values.recursos.trim() || null,
+    investimento: values.investimento === "combinar" || !values.investimento ? null : Number(values.investimento),
+    prazo: values.prazo || null,
+    status: "Pendente"
+  };
+  button.disabled = true;
+  button.textContent = "Enviando...";
+  status.textContent = "";
+  status.className = "form-status";
+  try {
+    const { error } = await db.from("orders").insert([payload]);
+    if (error) throw error;
+    status.textContent = "Solicitação enviada! A equipe WEBSPIDER poderá analisar seus dados e entrar em contato.";
+    status.className = "form-status success";
+    form.reset();
+  } catch (error) {
+    console.error("Erro ao enviar orçamento:", error);
+    status.textContent = "Não foi possível enviar agora. Confira a conexão ou fale pelo WhatsApp.";
+    status.className = "form-status error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Enviar solicitação ↗";
+  }
+});
+
+// Avaliações: envio público fica pendente; somente aprovadas aparecem no site.
+let selectedRating = 0;
+const stars = $("reviewStars");
+if (stars) {
+  stars.querySelectorAll("button[data-rating]").forEach(button => button.addEventListener("click", () => {
+    selectedRating = Number(button.dataset.rating);
+    $("reviewRating").value = String(selectedRating);
+    stars.querySelectorAll("button").forEach(star =>
+      star.classList.toggle("selected", Number(star.dataset.rating) <= selectedRating)
+    );
+  }));
+}
+async function carregarAvaliacoes() {
+  const area = $("reviewsArea");
+  if (!area) return;
+  if (!db) {
+    area.innerHTML = '<div class="testimonial-empty">Avaliações indisponíveis no momento.</div>';
+    return;
+  }
+  try {
+    const { data, error } = await db.from("reviews")
+      .select("id,name,rating,comment,created_at")
+      .eq("approved", true).order("created_at", { ascending: false }).limit(12);
+    if (error) throw error;
+    if (!data?.length) {
+      area.innerHTML = '<div class="testimonial-empty">Ainda não há avaliações publicadas. Seja a primeira pessoa a avaliar!</div>';
+      return;
+    }
+    area.innerHTML = data.map(review => {
+      const rating = Math.max(1, Math.min(5, Number(review.rating) || 5));
+      return `<article class="review-card"><h3>${escapeHTML(review.name)}</h3><div class="stars" aria-label="${rating} de 5 estrelas">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div><p>${escapeHTML(review.comment)}</p></article>`;
+    }).join("");
+  } catch (error) {
+    console.error("Erro ao carregar avaliações:", error);
+    area.innerHTML = '<div class="testimonial-empty">As avaliações ainda não estão disponíveis.</div>';
+  }
+}
+const reviewForm = $("reviewForm");
+if (reviewForm) reviewForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const status = $("reviewStatus");
+  const button = $("reviewSubmit");
+  if (!db) {
+    status.textContent = "Não foi possível conectar ao sistema.";
+    status.className = "form-status error";
+    return;
+  }
+  const values = Object.fromEntries(new FormData(reviewForm).entries());
+  const rating = Number(values.rating);
+  if (!rating || rating < 1 || rating > 5) {
+    status.textContent = "Escolha uma nota de 1 a 5 estrelas.";
+    status.className = "form-status error";
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Enviando...";
+  try {
+    const { error } = await db.from("reviews").insert([{
+      name: values.name.trim(), rating, comment: values.comment.trim(), approved: false
+    }]);
+    if (error) throw error;
+    status.textContent = "Avaliação enviada! Ela ficará visível depois da aprovação da equipe.";
+    status.className = "form-status success";
+    reviewForm.reset();
+    selectedRating = 0;
+    stars?.querySelectorAll("button").forEach(star => star.classList.remove("selected"));
+  } catch (error) {
+    console.error("Erro ao enviar avaliação:", error);
+    status.textContent = "Não foi possível enviar sua avaliação agora.";
+    status.className = "form-status error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Enviar avaliação ↗";
+  }
+});
+
+carregarPortfolio();
+carregarAvaliacoes();
+
+</script>
+</body>
+</html>
